@@ -140,15 +140,8 @@ test('family shopping details use real lists and scoped receipt/purchase fixture
     await expect(page.getByRole('alert').filter({ hasText: 'Покупка недоступна' })).toBeVisible();
 });
 
-test('AI stub and support dynamic details are available', async ({ page }) => {
+test('support dynamic details are opened from a real list fixture', async ({ page }) => {
     await login(page, 'user1@meal-planner.test');
-    await gotoExact(page, `/ai/${missingId}`);
-    await expect(
-        page.getByRole('heading', {
-            name: 'AI-функциональность временно отключена',
-        }),
-    ).toBeVisible();
-
     const support = await dynamicHref(page, '/support', 'a[href^="/support/"]:has(h2)');
     await expectValidHeading(page, support);
     await gotoExact(page, `/support/${missingId}`);

@@ -254,22 +254,6 @@ function SearchContent() {
             ) : (
                 <SearchSection type={active} query={query} compact={false} />
             )}
-
-            {query && (
-                <aside className={styles.ai}>
-                    <div>
-                        <p className={styles.eyebrow}>AI-помощник</p>
-                        <h2>Нужен ответ на естественный запрос?</h2>
-                        <p>
-                            Откройте отдельный AI-сценарий. Перед любым платным запуском мы покажем стоимость и попросим
-                            подтверждение.
-                        </p>
-                    </div>
-                    <Link className="button outline" href="/ai">
-                        Перейти к предпросмотру
-                    </Link>
-                </aside>
-            )}
         </div>
     );
 }

@@ -1,5 +1,9 @@
 # Frontend version-list
 
+0.0.272 - 12.14.2026 | 16:17 - Production workflow собирает real API image с `NEXT_PUBLIC_LEGAL_EVIDENCE_MODE=approved`; demonstration mode больше не попадает в стандартный server deploy.
+
+0.0.271 - 12.14.2026 | 15:35 - AI полностью скрыт из UI: `/ai/**` удалены из App Router и возвращают 404, навигация, публичные страницы, тарифы, семья, privacy, support, notifications и export preview очищены от AI entry points; mock boundary по-прежнему блокирует прямые запросы.
+
 0.0.270 - 12.14.2026 | 14:04 - Все шесть `/ai/**` используют единую server-rendered заглушку без API-запросов; legacy AI feature/API/appeals удалены, mock boundary возвращает 503, тесты и lint/format конфигурация обновлены. Next.js обновлён с 16.4.3 до 16.5.1 для закрытия опубликованных npm audit advisory.
 
 0.0.267 - 11.07.2026 | 00:55 - Исправлена переносимость architecture/query-key/transport fixture tests: рабочая станция сохраняет строгую границу `projects/tempFiles`, а clean GitHub Actions runner безопасно использует свой `RUNNER_TEMP`. CI больше не зависит от имени родительской директории checkout; escape-проверка `QA_OUTPUT_DIR` сохранена.

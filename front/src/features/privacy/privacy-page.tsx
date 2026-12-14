@@ -11,11 +11,9 @@ import { consentKeys } from '../../entities/consent/model.js';
 import { getLegalSettings, setConsent, type ConsentKind } from '../../shared/legal/mock-legal.js';
 import styles from './privacy.module.css';
 
-const consentCopy: Record<ConsentKind, { title: string; description: string }> = {
-    ai_data_access: {
-        title: 'Использование личных данных в AI',
-        description: 'Разрешает передавать выбранные данные профиля и запасов только в явно запущенную AI-задачу.',
-    },
+type VisibleConsentKind = Exclude<ConsentKind, 'ai_data_access'>;
+
+const consentCopy: Record<VisibleConsentKind, { title: string; description: string }> = {
     special_category: {
         title: 'Данные о здоровье и питании',
         description:
@@ -36,7 +34,7 @@ function Content() {
     const session = useSession('user');
     const params = useSearchParams();
     const requestedValue = params.get('consent');
-    const requested = Object.hasOwn(consentCopy, requestedValue ?? '') ? (requestedValue as ConsentKind) : null;
+    const requested = Object.hasOwn(consentCopy, requestedValue ?? '') ? (requestedValue as VisibleConsentKind) : null;
     const rawReturnTo = params.get('returnTo');
     const returnTo = rawReturnTo ? safeReturnTo(rawReturnTo, 'user') : null;
     const requestedRef = useRef<HTMLElement>(null);
@@ -50,7 +48,7 @@ function Content() {
     });
     const mutation = useMutation({
         onMutate: () => setMutationIssue(null),
-        mutationFn: ({ kind, enabled }: { kind: ConsentKind; enabled: boolean }) => {
+        mutationFn: ({ kind, enabled }: { kind: VisibleConsentKind; enabled: boolean }) => {
             const document = query.data!.documents.find((item) => item.id === kind);
             if (!document) throw new Error('Документ согласия недоступен.');
             return setConsent(api!, {
@@ -105,33 +103,35 @@ function Content() {
                     <section className={styles.panel}>
                         <h2>Документы</h2>
                         <ul className={styles.list}>
-                            {query.data.documents.map((document) => (
-                                <li key={document.id}>
-                                    <span>
-                                        <strong>{document.title}</strong>
-                                        <br />
-                                        <small>
-                                            Версия {document.version} ·{' '}
-                                            {document.status === 'published' ? 'опубликован' : 'ещё не опубликован'}
-                                        </small>
-                                    </span>
-                                    {document.href ? (
-                                        <Link href={document.href}>
-                                            {document.status === 'published'
-                                                ? 'Открыть'
-                                                : 'Открыть предварительный текст'}
-                                        </Link>
-                                    ) : (
-                                        <span aria-disabled="true">Недоступен</span>
-                                    )}
-                                </li>
-                            ))}
+                            {query.data.documents
+                                .filter((document) => document.id !== 'ai_data_access')
+                                .map((document) => (
+                                    <li key={document.id}>
+                                        <span>
+                                            <strong>{document.title}</strong>
+                                            <br />
+                                            <small>
+                                                Версия {document.version} ·{' '}
+                                                {document.status === 'published' ? 'опубликован' : 'ещё не опубликован'}
+                                            </small>
+                                        </span>
+                                        {document.href ? (
+                                            <Link href={document.href}>
+                                                {document.status === 'published'
+                                                    ? 'Открыть'
+                                                    : 'Открыть предварительный текст'}
+                                            </Link>
+                                        ) : (
+                                            <span aria-disabled="true">Недоступен</span>
+                                        )}
+                                    </li>
+                                ))}
                         </ul>
                     </section>
                     <section className={styles.panel}>
                         <h2>Управление согласиями</h2>
                         <div className={styles.stack}>
-                            {(Object.keys(consentCopy) as ConsentKind[]).map((kind) => {
+                            {(Object.keys(consentCopy) as VisibleConsentKind[]).map((kind) => {
                                 const consent = query.data.consents[kind];
                                 const document = query.data.documents.find((item) => item.id === kind);
                                 const available =
@@ -212,15 +212,20 @@ function Content() {
                         <h2>История</h2>
                         {query.data.history.length ? (
                             <ul className={styles.list}>
-                                {query.data.history.map((item) => (
-                                    <li key={item.id}>
-                                        <span>{consentCopy[item.kind].title}</span>
-                                        <strong>
-                                            {item.action === 'accepted' ? 'Выдано' : 'Отозвано'} ·{' '}
-                                            {new Date(item.occurredAt).toLocaleString('ru-RU')}
-                                        </strong>
-                                    </li>
-                                ))}
+                                {query.data.history
+                                    .filter(
+                                        (item): item is typeof item & { kind: VisibleConsentKind } =>
+                                            item.kind !== 'ai_data_access',
+                                    )
+                                    .map((item) => (
+                                        <li key={item.id}>
+                                            <span>{consentCopy[item.kind].title}</span>
+                                            <strong>
+                                                {item.action === 'accepted' ? 'Выдано' : 'Отозвано'} ·{' '}
+                                                {new Date(item.occurredAt).toLocaleString('ru-RU')}
+                                            </strong>
+                                        </li>
+                                    ))}
                             </ul>
                         ) : (
                             <p>Изменений пока нет.</p>

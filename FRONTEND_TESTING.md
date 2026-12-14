@@ -150,13 +150,12 @@
 4. Family Plus требует согласие двух owners; доступ действует до более поздней даты окончания.
 5. Отключённое продление действительно завершает personal plan, а не оставляет вечный доступ.
 
-## 18. AI
+## 18. Скрытая AI-функциональность
 
-1. Проверить `/ai`, `/ai/<id>`, `/ai/history`, `/ai/balance`, `/ai/appeals` и `/ai/appeals/<id>`: везде отображается единая заглушка о временном отключении.
-2. На каждом маршруте проверить desktop/mobile, светлую/тёмную тему, keyboard focus и отсутствие horizontal overflow.
+1. `/ai`, `/ai/<id>`, `/ai/history`, `/ai/balance`, `/ai/appeals` и `/ai/appeals/<id>` должны возвращать 404 на desktop и mobile.
+2. Ссылок и элементов AI не должно быть в навигации, about, search, help, pricing, subscription, family, Pro, privacy, support и notifications.
 3. В Network не должно быть запросов к `/api/v1/ai` и `/api/v1/ai/**`.
 4. В mock-режиме аутентифицированный прямой запрос к AI endpoint возвращает `503 AI_TEMPORARILY_DISABLED`; анонимный сохраняет auth boundary.
-5. Тарифные, семейные и consent-экраны не должны имитировать успешный AI-запуск или выдачу результата.
 
 ## 19. Дневник, питание, финансы и exports (Pro)
 
@@ -206,7 +205,7 @@
 
 ## 25. Финальная визуальная матрица
 
-Для главной, auth, inventory, recipe detail/cook, plan, family, chat, subscription, AI, diary, finance, settings, moderation и каждого modal снимите desktop/mobile в светлой и тёмной теме. Сверьте:
+Для главной, auth, inventory, recipe detail/cook, plan, family, chat, subscription, diary, finance, settings, moderation и каждого modal снимите desktop/mobile в светлой и тёмной теме. Сверьте:
 
 - используются только конечные токены дизайн-системы; цвет отражает тему или семантику статуса;
 - типографика, radius, spacing, тени и focus единообразны;
@@ -220,7 +219,7 @@
 1. Запустите полный mock E2E командой `npm run test:e2e:front` с `QA_OUTPUT_DIR` внутри разрешённого временного каталога. Runner обязан давать свежий Next-процесс каждому browser-проекту, route-heavy кейсы выполнять пакетами не более четырёх логических сценариев, а каждый chunk полной route matrix — в отдельном процессе; рост памяти единого dev compiler graph не считается клиентской утечкой, но каждый пакет должен завершаться освобождением процесса.
 2. Выполните `npm run test:e2e:front:production`: `/dev/mailbox` и `/dev/ui` возвращают 404 на desktop/mobile. Затем `npm run test:performance:budget`. Gate обязан подтвердить: не более 196 JS-файлов и 170 уникальных SHA-256 payloads; 900 КБ raw/140 КБ gzip на крупнейший файл; 3,8 МБ raw/1 МБ gzip суммарно; не более 28 JS requests и 390 000 gzip bytes для любого app page; server-only маркеры отсутствуют. Per-route расчёт должен охватывать все page paths из Next `app-paths-manifest` и использовать union `build-manifest.rootMainFiles` с chunk paths соответствующего client-reference manifest. Baseline после route-group консолидации: 192/166 файлов, максимум 26 requests и 374 521 gzip bytes; thresholds дают небольшой headroom и не заменяют byte caps.
 3. В production build на Slow 4G + 4× CPU измерьте `/about`, `/pricing` и auth: p75 LCP ≤2,5 с, FCP ≤2 с, CLS ≤0,1, DCL ≤2,5 с. Ошибки ресурсов, console/page errors и повторные бесконечные запросы недопустимы.
-4. После UI-login выполните не менее 24 переходов home ↔ inventory и отдельный 30-минутный цикл home/inventory/AI на desktop/mobile. После прогрева и forced GC сравните JS heap, DOM nodes, documents и listeners. Допустимо ограниченное плато; линейный рост, удержанные documents и рост listeners на каждый переход — FAIL.
+4. После UI-login выполните не менее 24 переходов home ↔ inventory и отдельный 30-минутный цикл home/inventory/plan на desktop/mobile. После прогрева и forced GC сравните JS heap, DOM nodes, documents и listeners. Допустимо ограниченное плато; линейный рост, удержанные documents и рост listeners на каждый переход — FAIL.
 5. Не менее 20 раз откройте/закройте cooking timer, notifications, offline status, auth/MFA, import/scan и exports. Ожидается: интервалы, timeout, `BroadcastChannel`, worker, object URL, service-worker и window/document listeners освобождаются или остаются единственным глобальным обработчиком по контракту.
 6. В React DevTools Profiler проверьте ввод в search/editor/chat и смену темы. Ожидается: ввод перерисовывает затронутую ветку, а не все 117 маршрутов; тема меняет токены без дублирования запросов; тяжёлые OCR/XLSX/barcode модули загружаются только на import/scan routes.
 

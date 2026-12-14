@@ -316,12 +316,6 @@ test('public about and help controls expose safe destinations, filters and an em
     await expect(page.getByRole('region', { name: 'Дополнительные возможности' })).toBeVisible();
 
     await gotoExact(page, '/help');
-    await page.getByRole('button', { name: 'AI-помощник', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'AI-помощник', exact: true })).toHaveAttribute(
-        'aria-pressed',
-        'true',
-    );
-    await expect(page.getByText('Сколько AI-действий доступно')).toBeVisible();
     await page.getByLabel('Поиск по справке').fill('запрос без совпадений');
     await expect(page.getByRole('status').filter({ hasText: 'Ничего не нашли' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Войти и обратиться' })).toHaveAttribute(

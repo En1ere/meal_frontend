@@ -7,12 +7,15 @@ const appRoot = fileURLToPath(new URL('../src/app/', import.meta.url));
 
 test('discovers the exact canonical app routes without route-group segments', async () => {
     const patterns = await collectRoutePatterns(appRoot);
-    assert.equal(patterns.length, 119);
+    assert.equal(patterns.length, 113);
     assert.equal(
         patterns.some((pattern) => pattern.includes('/(') || pattern.includes('/@')),
         false,
     );
-    assert.ok(patterns.includes('/ai'));
+    assert.equal(
+        patterns.some((pattern) => pattern === '/ai' || pattern.startsWith('/ai/')),
+        false,
+    );
     assert.ok(patterns.includes('/family/notes'));
     assert.ok(patterns.includes('/legal'));
     assert.ok(patterns.includes('/legal/[slug]'));
@@ -28,10 +31,10 @@ test('materializes every current dynamic route and fails closed for a new placeh
 test('resume data keeps only current patterns and honors explicit rechecks', () => {
     const results = [
         { pattern: '/legal', viewport: 'desktop' },
-        { pattern: '/(personal-shell)/ai', viewport: 'desktop' },
-        { pattern: '/ai', viewport: 'desktop' },
+        { pattern: '/(personal-shell)/family/notes', viewport: 'desktop' },
+        { pattern: '/family/notes', viewport: 'desktop' },
     ];
-    assert.deepEqual(currentProgress(results, ['/legal', '/ai'], /^\/legal$/u), [
-        { pattern: '/ai', viewport: 'desktop' },
+    assert.deepEqual(currentProgress(results, ['/legal', '/family/notes'], /^\/legal$/u), [
+        { pattern: '/family/notes', viewport: 'desktop' },
     ]);
 });

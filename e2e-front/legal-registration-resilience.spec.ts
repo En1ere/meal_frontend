@@ -156,7 +156,7 @@ async function installConsentConflict(page: Page) {
             if (
                 scope.__legalConsentConflict &&
                 method === 'POST' &&
-                url.pathname === '/api/v1/settings/legal-consents/ai_data_access/revoke'
+                url.pathname === '/api/v1/settings/legal-consents/special_category/revoke'
             ) {
                 scope.__legalConsentConflict = false;
                 return new Response(
@@ -367,17 +367,17 @@ test('two tabs resolve a stale consent CAS, then expose grant and revoke history
     const firefox = test.info().project.name.includes('firefox');
     if (firefox) await installConsentConflict(page);
     await login(page);
-    await gotoSettled(page, '/settings/privacy?consent=ai_data_access&returnTo=/ai');
+    await gotoSettled(page, '/settings/privacy?consent=special_category&returnTo=/diary');
     await page.getByRole('heading', { name: 'Управление согласиями' }).waitFor();
-    const firstCard = page.getByRole('heading', { name: 'Использование личных данных в AI' }).locator('..');
+    const firstCard = page.getByRole('heading', { name: 'Данные о здоровье и питании' }).locator('..');
     let second: Page | null = null;
     if (!firefox) {
         second = await context.newPage();
-        await gotoSettled(second, '/settings/privacy?consent=ai_data_access&returnTo=/ai');
+        await gotoSettled(second, '/settings/privacy?consent=special_category&returnTo=/diary');
         await second.getByRole('heading', { name: 'Управление согласиями' }).waitFor();
         await expect(
             second
-                .getByRole('heading', { name: 'Использование личных данных в AI' })
+                .getByRole('heading', { name: 'Данные о здоровье и питании' })
                 .locator('..')
                 .getByRole('button', { name: 'Ознакомился и согласен' }),
         ).toBeVisible();
@@ -395,7 +395,7 @@ test('two tabs resolve a stale consent CAS, then expose grant and revoke history
         await firstCard.getByRole('button', { name: 'Отозвать' }).click();
     } else {
         if (!second) throw new Error('The stale-consent page was not created.');
-        const secondCard = second.getByRole('heading', { name: 'Использование личных данных в AI' }).locator('..');
+        const secondCard = second.getByRole('heading', { name: 'Данные о здоровье и питании' }).locator('..');
         await secondCard.getByRole('button', { name: 'Ознакомился и согласен' }).click();
         await expect(second.getByRole('alert').filter({ hasText: 'изменились в другой вкладке' })).toBeVisible();
         await expect(secondCard.getByText('Разрешено', { exact: true })).toBeVisible();

@@ -88,12 +88,6 @@ export default function AboutPage() {
                             <strong>Планирование</strong>Планы питания и списки покупок.
                         </span>
                     </Link>
-                    <Link href="/ai">
-                        <AppIcon name="ai" />
-                        <span>
-                            <strong>AI-помощник</strong>Временно отключён; раздел показывает информационную заглушку.
-                        </span>
-                    </Link>
                     <Link href="/family">
                         <AppIcon name="family" />
                         <span>

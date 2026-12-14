@@ -15,7 +15,7 @@ env:
     REGISTRY: ghcr.io
     IMAGE_NAME: ${{ github.repository_owner }}/meal_frontend
     BACKEND_ORIGIN: http://backend:3001
-    LEGAL_EVIDENCE_MODE: demonstration
+    LEGAL_EVIDENCE_MODE: approved
 
 jobs:
     quality:

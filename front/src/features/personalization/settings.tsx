@@ -38,7 +38,7 @@ export function SettingsPage() {
                 </Link>
                 <Link className={styles.card} href="/settings/subscription">
                     <h2>Подписка и квоты</h2>
-                    <p>Текущий тариф, trial и доступные AI-действия.</p>
+                    <p>Текущий тариф, пробный период и управление подпиской.</p>
                 </Link>
                 <Link className={styles.card} href="/support">
                     <h2>Поддержка</h2>

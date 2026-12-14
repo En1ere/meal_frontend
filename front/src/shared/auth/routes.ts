@@ -28,16 +28,12 @@ export function safeReturnTo(value: string | null | undefined, context: AuthCont
                       '/community',
                       '/support',
                       '/support/new',
-                      '/ai',
-                      '/ai/history',
-                      '/ai/balance',
                       '/diary',
                       '/diary/analytics',
                       '/settings',
                       '/settings/privacy',
                       '/search',
                       '/exports',
-                      '/ai/appeals',
                       '/settings/preferences',
                       '/settings/notifications',
                       '/settings/account',
@@ -87,12 +83,11 @@ export function safeReturnTo(value: string | null | undefined, context: AuthCont
         const domain =
             (context === 'user' &&
                 (/^\/authors\/[a-zA-Z0-9_%.-]+(?:\/(?:achievements|reputation))?$/.test(url.pathname) ||
-                    /^\/(?:inventory\/batches|products|recipes|shopping|receipts|purchases|reports|preserves|support|ai\/appeals|family\/(?:notes|preserves|purchases|receipts|shopping))\/[0-9a-f-]{36}$/i.test(
+                    /^\/(?:inventory\/batches|products|recipes|shopping|receipts|purchases|reports|preserves|support|family\/(?:notes|preserves|purchases|receipts|shopping))\/[0-9a-f-]{36}$/i.test(
                         url.pathname,
                     ) ||
                     /^\/family\/inventory\/batches\/[0-9a-f-]{36}$/i.test(url.pathname) ||
                     /^\/family\/recipes\/[0-9a-f-]{36}(?:\/edit)?$/i.test(url.pathname) ||
-                    /^\/ai\/[0-9a-f-]{36}$/i.test(url.pathname) ||
                     /^\/family\/notes\/[0-9a-f-]{36}\/edit$/i.test(url.pathname) ||
                     /^\/family\/ownership\/requests\/[0-9a-f-]{36}$/i.test(url.pathname) ||
                     /^\/recipes\/[0-9a-f-]{36}\/(?:cook|edit)$/i.test(url.pathname))) ||

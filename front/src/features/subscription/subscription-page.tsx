@@ -37,13 +37,6 @@ type Review =
 const money = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 });
 const date = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long' });
 const planNames = { free: 'Free', plus: 'Plus', pro: 'Pro' } as const;
-const bucketNames = {
-    subscription: 'Подписочные',
-    transferred: 'Переданные',
-    family_reserve: 'Резерв семьи',
-    purchased: 'Купленные',
-    trial: 'Пробные',
-} as const;
 const trialReasons: Record<NonNullable<Overview['trial']['reason']>, string> = {
     already_used: 'Пробный период уже был использован.',
     family_history: 'Пробный период недоступен, потому что аккаунт ранее состоял в семье.',
@@ -208,7 +201,7 @@ function Content() {
     if (query.isPending)
         return (
             <section className={styles.loading} aria-busy="true">
-                <h1>Подписка и квоты</h1>
+                <h1>Подписка</h1>
                 <ArcSkeleton variant="lines" lines={4} height="1.25rem" label="Загружаем подписку" />
                 <ArcSkeleton height="18rem" label={null} />
             </section>
@@ -225,10 +218,6 @@ function Content() {
         );
 
     const value = query.data;
-    const subscriptionBuckets = value.ai.buckets.filter((bucket) => bucket.kind !== 'purchased');
-    const purchased = value.ai.buckets.filter((bucket) => bucket.kind === 'purchased');
-    const subscriptionAvailable = subscriptionBuckets.reduce((sum, bucket) => sum + bucket.available, 0);
-    const purchasedAvailable = purchased.reduce((sum, bucket) => sum + bucket.available, 0);
     const currentIsOwnedPaid =
         (value.current.plan === 'plus' || value.current.plan === 'pro') && value.current.source === 'personal';
     const readonlyCoverage = value.current.source === 'family' || value.current.source === 'gift';
@@ -247,10 +236,10 @@ function Content() {
                     <nav className={styles.breadcrumbs} aria-label="Хлебные крошки">
                         <Link href="/settings">Настройки</Link>
                         <span aria-hidden="true">/</span>
-                        <span>Подписка и квоты</span>
+                        <span>Подписка</span>
                     </nav>
-                    <h1>Подписка и квоты</h1>
-                    <p>Выберите тариф и управляйте доступными AI-действиями.</p>
+                    <h1>Подписка</h1>
+                    <p>Выберите тариф и управляйте периодом оплаты.</p>
                 </div>
                 <span className={styles.simulation}>Тестовый режим оплаты</span>
             </header>
@@ -271,16 +260,6 @@ function Content() {
                                 : 'Бесплатно'}
                     </small>
                 </div>
-                <div>
-                    <span className={styles.label}>Подписочные AI-действия</span>
-                    <strong>{subscriptionAvailable}</strong>
-                    <small>{value.ai.reserved} зарезервировано</small>
-                </div>
-                <div>
-                    <span className={styles.label}>Купленные AI-действия</span>
-                    <strong>{purchasedAvailable}</strong>
-                    <small>Не сгорают</small>
-                </div>
             </section>
 
             {value.current.source !== 'trial' && value.current.plan === 'free' && (
@@ -288,7 +267,7 @@ function Content() {
                     <div>
                         <span className={styles.eyebrow}>Без карты</span>
                         <h2 id="trial-title">Попробуйте Pro бесплатно</h2>
-                        <p>7 дней Pro + 10 AI-действий.</p>
+                        <p>7 дней Pro без карты.</p>
                         <p>После 7 дней — автоматический Free, списаний не будет.</p>
                     </div>
                     {value.trial.eligible ? (
@@ -359,7 +338,6 @@ function Content() {
                     <ul>
                         <li>Личные рецепты и планы</li>
                         <li>Базовое ведение запасов</li>
-                        <li>Купленные AI-действия</li>
                     </ul>
                     {currentIsOwnedPaid && !value.current.downgradeToFreeAt ? (
                         <button
@@ -387,7 +365,6 @@ function Content() {
                         {value.current.plan === 'plus' && <span className={styles.badge}>Текущий тариф</span>}
                     </div>
                     <ul>
-                        <li>40 AI-действий в месяц</li>
                         <li>Семейный доступ до 4 аккаунтов</li>
                         <li>Семейные планы и заметки</li>
                         <li>Умные списки покупок</li>
@@ -428,7 +405,6 @@ function Content() {
                         {value.current.plan === 'pro' && <span className={styles.badge}>Текущий тариф</span>}
                     </div>
                     <ul>
-                        <li>120 AI-действий в месяц</li>
                         <li>Календарь, финансы и дневник</li>
                         <li>Расширенная аналитика питания</li>
                         <li>Семейный Pro-доступ</li>
@@ -549,24 +525,6 @@ function Content() {
                     <p>Мы покажем сумму, период, дату начала и последствия до подтверждения.</p>
                 </div>
                 <strong>Реального списания сейчас нет</strong>
-            </section>
-
-            <section className={styles.quota} id="quota">
-                <div>
-                    <h2>AI-квоты</h2>
-                    <p>{value.ai.available} доступно всего</p>
-                </div>
-                <div className={styles['bucket-list']}>
-                    {value.ai.buckets.map((bucket) => (
-                        <div key={bucket.id}>
-                            <span>{bucketNames[bucket.kind]}</span>
-                            <strong>{bucket.available}</strong>
-                            <small>
-                                {bucket.expiresAt ? `до ${date.format(new Date(bucket.expiresAt))}` : 'не сгорают'}
-                            </small>
-                        </div>
-                    ))}
-                </div>
             </section>
 
             <nav className={styles.links} aria-label="Справка по подписке">

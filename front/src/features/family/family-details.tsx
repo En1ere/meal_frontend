@@ -350,22 +350,6 @@ function AccessPanel({ family, state, plan, userId }: { family: Family; state: s
                     <p role="alert">Не удалось проверить актуальный состав. Выход не выполнялся.</p>
                 ) : (
                     <>
-                        {preview.data.aiQuotaRedistribution.applies && (
-                            <section className={styles['quota-preview']} aria-labelledby="leave-ai-quota-title">
-                                <h3 id="leave-ai-quota-title">Перераспределение AI-квоты</h3>
-                                <p>
-                                    Из вашей подписочной доли сейчас доступно{' '}
-                                    {preview.data.aiQuotaRedistribution.currentUserBefore}. Всего будет перераспределено{' '}
-                                    {preview.data.aiQuotaRedistribution.unspentActions} неизрасходованных действий.
-                                </p>
-                                <p>
-                                    {preview.data.aiQuotaRedistribution.memberCountAfter > 0
-                                        ? `После выхода каждый из оставшихся участников получит по ${preview.data.aiQuotaRedistribution.shareAfter}, резерв семьи составит ${preview.data.aiQuotaRedistribution.familyReserveAfter}.`
-                                        : `После архивирования ${preview.data.aiQuotaRedistribution.familyReserveAfter} действий останутся недоступным остатком семьи до конца периода.`}
-                                </p>
-                                <p className={styles.muted}>Уже потраченные и переданные действия не отзываются.</p>
-                            </section>
-                        )}
                         {preview.data.role === 'owner' && preview.data.candidates.length ? (
                             <div className={styles.form}>
                                 <p>Перед выходом владение обязательно перейдёт одному из оставшихся участников.</p>

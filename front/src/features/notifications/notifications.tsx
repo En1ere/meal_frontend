@@ -35,7 +35,6 @@ const categories = [
     ['moderation', 'Модерация'],
     ['support', 'Поддержка'],
     ['subscription', 'Тариф'],
-    ['ai', 'AI'],
     ['achievements', 'Достижения'],
     ['news', 'Новости'],
 ] as const;
@@ -92,18 +91,20 @@ function CenterContent() {
     });
     const href = (next: Category, nextUnread = unread) =>
         `/notifications?category=${next}${nextUnread ? '&unread=1' : ''}`;
+    const visibleItems = query.data?.items.filter((item) => item.category !== 'ai') ?? [];
+    const visibleUnreadCount = visibleItems.filter((item) => !item.readAt).length;
     return (
         <>
             <div className={styles.heading}>
                 <div>
                     <h1>Уведомления</h1>
-                    <p>{query.data ? `${query.data.unreadCount} непрочитанных` : 'События вашего аккаунта'}</p>
+                    <p>{query.data ? `${visibleUnreadCount} непрочитанных` : 'События вашего аккаунта'}</p>
                 </div>
                 <div className={styles.actions}>
                     <Link href="/settings/notifications">Настройки</Link>
                     <button
                         className="button outline"
-                        disabled={all.isPending || !query.data?.unreadCount}
+                        disabled={all.isPending || visibleUnreadCount === 0}
                         onClick={() => all.mutate()}
                     >
                         Прочитать все
@@ -135,14 +136,14 @@ function CenterContent() {
                         Повторить
                     </button>
                 </section>
-            ) : query.data.items.length === 0 ? (
+            ) : visibleItems.length === 0 ? (
                 <section className={styles.panel}>
                     <h2>Здесь пока пусто</h2>
                     <p>Новые события появятся в соответствующей категории.</p>
                 </section>
             ) : (
                 <div className={styles.list}>
-                    {query.data.items.map((item) => (
+                    {visibleItems.map((item) => (
                         <article className={`${styles.item} ${item.readAt ? styles.read : ''}`} key={item.id}>
                             <div>
                                 <span className={styles.priority}>{priority[item.priority] ?? item.priority}</span>
@@ -333,29 +334,31 @@ function SettingsContent() {
                         <strong>Web Push</strong>
                         <strong>Email</strong>
                     </div>
-                    {value.categories.map((row) => (
-                        <div className={styles['table-row']} key={row.category}>
-                            <span>{categories.find((x) => x[0] === row.category)?.[1] ?? row.category}</span>
-                            <label className={styles['check-cell']}>
-                                <input
-                                    aria-label={`Web Push: ${row.category}`}
-                                    type="checkbox"
-                                    checked={row.push}
-                                    disabled={!value.deliveryAvailable.push || mutation.isPending}
-                                    onChange={(e) => setChannel(row.category, 'push', e.target.checked)}
-                                />
-                            </label>
-                            <label className={styles['check-cell']}>
-                                <input
-                                    aria-label={`Email: ${row.category}`}
-                                    type="checkbox"
-                                    checked={row.email}
-                                    disabled={!value.deliveryAvailable.email || mutation.isPending}
-                                    onChange={(e) => setChannel(row.category, 'email', e.target.checked)}
-                                />
-                            </label>
-                        </div>
-                    ))}
+                    {value.categories
+                        .filter((row) => row.category !== 'ai')
+                        .map((row) => (
+                            <div className={styles['table-row']} key={row.category}>
+                                <span>{categories.find((x) => x[0] === row.category)?.[1] ?? row.category}</span>
+                                <label className={styles['check-cell']}>
+                                    <input
+                                        aria-label={`Web Push: ${row.category}`}
+                                        type="checkbox"
+                                        checked={row.push}
+                                        disabled={!value.deliveryAvailable.push || mutation.isPending}
+                                        onChange={(e) => setChannel(row.category, 'push', e.target.checked)}
+                                    />
+                                </label>
+                                <label className={styles['check-cell']}>
+                                    <input
+                                        aria-label={`Email: ${row.category}`}
+                                        type="checkbox"
+                                        checked={row.email}
+                                        disabled={!value.deliveryAvailable.email || mutation.isPending}
+                                        onChange={(e) => setChannel(row.category, 'email', e.target.checked)}
+                                    />
+                                </label>
+                            </div>
+                        ))}
                 </section>
                 <section className={styles.grid}>
                     <label>

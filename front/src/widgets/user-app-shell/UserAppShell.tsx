@@ -122,12 +122,7 @@ export function UserAppShell({ children, scope: scopeOverride, contentClassName 
     const mobileMore: AppNavigationGroup[] = [
         {
             label: 'Основное',
-            items: [
-                navigation[0]!.items[4]!,
-                navigation[1]!.items[0]!,
-                navigation[1]!.items[1]!,
-                { href: '/ai', label: 'AI-помощник', icon: 'ai', active: pathname.startsWith('/ai') },
-            ],
+            items: [navigation[0]!.items[4]!, navigation[1]!.items[0]!, navigation[1]!.items[1]!],
         },
         {
             label: 'Pro',

@@ -16,7 +16,6 @@
 .summary small,
 .plan li,
 .links span,
-.bucket-list small,
 .preview-expiry {
     color: var(--muted);
 }
@@ -73,8 +72,7 @@
 }
 
 .trial,
-.notice,
-.quota {
+.notice {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -92,7 +90,6 @@
 
 .trial > div,
 .notice > div,
-.quota > div:first-child,
 .ineligible {
     display: grid;
     gap: 0.45rem;
@@ -206,29 +203,6 @@
     color: var(--accent);
 }
 
-.quota {
-    align-items: flex-start;
-}
-
-.bucket-list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(8rem, 1fr));
-    gap: 0.75rem;
-    flex: 1;
-}
-
-.bucket-list > div {
-    display: grid;
-    gap: 0.15rem;
-    padding: 0.75rem;
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
-}
-
-.bucket-list strong {
-    font-size: 1.4rem;
-}
-
 .links {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -316,8 +290,7 @@
 @media (width <= 900px) {
     .heading,
     .trial,
-    .notice,
-    .quota {
+    .notice {
         align-items: stretch;
         flex-direction: column;
     }
@@ -332,15 +305,10 @@
         border-inline-start: 0;
         border-top: 1px solid var(--line);
     }
-
-    .bucket-list {
-        width: 100%;
-    }
 }
 
 @media (width <= 560px) {
     .period,
-    .bucket-list,
     .dialog dl {
         grid-template-columns: 1fr;
         border-radius: 1rem;
@@ -348,8 +316,7 @@
 
     .plan,
     .trial,
-    .notice,
-    .quota {
+    .notice {
         padding: 1rem;
     }
 

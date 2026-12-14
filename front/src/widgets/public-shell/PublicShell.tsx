@@ -11,7 +11,6 @@ export function PublicShell({ current, children }: { current: PublicSection; chi
     const navigation: PublicNavigationItem[] = [
         { href: '/community', label: 'Рецепты', active: current === 'community' },
         { href: '/plan', label: 'Планирование' },
-        { href: '/ai', label: 'AI-помощник' },
         { href: '/family', label: 'Для семьи' },
         { href: '/auth', label: 'Войти', tone: 'outline' },
         { href: '/auth/sign-up', label: 'Создать аккаунт', tone: 'primary' },

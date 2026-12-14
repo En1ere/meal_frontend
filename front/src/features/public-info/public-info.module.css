@@ -108,7 +108,6 @@
 .price-card,
 .popular,
 .support,
-.ai-pack,
 .notice,
 .empty {
     padding: clamp(1.2rem, 2.5vw, 2rem);
@@ -124,7 +123,6 @@
 
 .help-card > p,
 .support p,
-.ai-pack p,
 .notice p,
 .empty p,
 .price-card li {
@@ -152,7 +150,6 @@
 
 .popular,
 .support,
-.ai-pack,
 .trial,
 .notice {
     display: flex;
@@ -168,7 +165,6 @@
 }
 
 .support,
-.ai-pack,
 .trial {
     border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
     background: color-mix(in srgb, var(--soft) 45%, var(--surface));
@@ -325,7 +321,6 @@
 
     .popular,
     .support,
-    .ai-pack,
     .trial,
     .notice {
         align-items: stretch;

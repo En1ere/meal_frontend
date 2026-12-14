@@ -97,10 +97,6 @@ async function resetSession() {
 try {
     await loginFresh();
 
-    await goto('/ai');
-    await page.getByRole('heading', { name: 'AI-функциональность временно отключена', exact: true }).waitFor();
-    pass('AI route renders the request-free maintenance stub');
-
     await resetSession();
     await goto('/settings/preferences');
     const allergens = page.getByRole('group', { name: 'Аллергены', exact: true });

@@ -106,19 +106,6 @@
     border-color: var(--warning);
 }
 
-.quota-preview {
-    margin-block: 1rem;
-    border: 1px solid var(--line);
-    border-radius: 1rem;
-    background: var(--soft);
-    padding: 1rem;
-}
-
-.quota-preview h2,
-.quota-preview h3 {
-    margin-top: 0;
-}
-
 .form {
     display: grid;
     gap: 1rem;

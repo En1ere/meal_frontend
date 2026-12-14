@@ -68,24 +68,6 @@ function Content() {
                 {preview.data.inviterName} приглашает аккаунт @{preview.data.recipientLogin}.
             </p>
             <p className={styles.muted}>Действует до {new Date(preview.data.expiresAt).toLocaleString('ru-RU')}.</p>
-            {preview.data.aiQuotaRedistribution.applies && (
-                <section className={styles['quota-preview']} aria-labelledby="join-ai-quota-title">
-                    <h2 id="join-ai-quota-title">AI-квота после вступления</h2>
-                    <p>
-                        {preview.data.aiQuotaRedistribution.unspentActions} неизрасходованных действий будут
-                        распределены между {preview.data.aiQuotaRedistribution.memberCountAfter} участниками: по{' '}
-                        {preview.data.aiQuotaRedistribution.shareAfter} каждому
-                        {preview.data.aiQuotaRedistribution.familyReserveAfter
-                            ? `, ${preview.data.aiQuotaRedistribution.familyReserveAfter} останется в резерве семьи`
-                            : ''}
-                        .
-                    </p>
-                    <p className={styles.muted}>
-                        Уже потраченные и ранее переданные действия не отзываются. Текущий период заканчивается{' '}
-                        {new Date(preview.data.aiQuotaRedistribution.periodEndsAt!).toLocaleString('ru-RU')}.
-                    </p>
-                </section>
-            )}
             {preview.data.status === 'pending' ? (
                 <button className="button primary" disabled={accept.isPending} onClick={() => accept.mutate()}>
                     {accept.isPending && <ArcInlineLoader label={null} />}Принять приглашение

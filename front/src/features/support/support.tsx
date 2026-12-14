@@ -165,11 +165,13 @@ function NewContent() {
                         value={category}
                         onChange={(e) => setCategory(e.target.value as SupportCreateCommand['category'])}
                     >
-                        {meta.data?.categories.map((x) => (
-                            <option key={x.code} value={x.code}>
-                                {x.label}
-                            </option>
-                        ))}
+                        {meta.data?.categories
+                            .filter((item) => item.code !== 'ai_appeal')
+                            .map((item) => (
+                                <option key={item.code} value={item.code}>
+                                    {item.label}
+                                </option>
+                            ))}
                     </select>
                 </label>
                 <label>

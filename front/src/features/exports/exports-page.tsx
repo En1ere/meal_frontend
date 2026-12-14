@@ -405,12 +405,14 @@ function ExportComposer() {
                     </div>
                     {preview.manifest && preview.manifest.sections.length > 0 && (
                         <ul>
-                            {preview.manifest.sections.map((section) => (
-                                <li key={section.code}>
-                                    <strong>{section.label}</strong>
-                                    <span>{section.detail}</span>
-                                </li>
-                            ))}
+                            {preview.manifest.sections
+                                .filter((section) => section.code !== 'ai_history')
+                                .map((section) => (
+                                    <li key={section.code}>
+                                        <strong>{section.label}</strong>
+                                        <span>{section.detail}</span>
+                                    </li>
+                                ))}
                         </ul>
                     )}
                     {preview.manifest?.proAccess && (

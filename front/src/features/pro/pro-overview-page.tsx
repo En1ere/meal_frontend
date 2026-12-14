@@ -88,11 +88,8 @@ function Content() {
                         каких данных пока не хватает.
                     </p>
                     <div className={styles.buttons}>
-                        <Link className="button primary" href="/ai">
-                            Открыть AI-помощник
-                        </Link>
                         <Link className="button outline" href="/settings/subscription">
-                            Подписка и квоты
+                            Подписка
                         </Link>
                     </div>
                 </div>

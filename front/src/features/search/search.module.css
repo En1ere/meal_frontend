@@ -7,8 +7,7 @@
 
 .hero,
 .section,
-.state,
-.ai {
+.state {
     padding: 1.25rem;
     border: 1px solid var(--line);
     border-radius: 1rem;
@@ -26,9 +25,7 @@
 .section h3,
 .section p,
 .state h2,
-.state p,
-.ai h2,
-.ai p {
+.state p {
     margin: 0;
 }
 
@@ -187,42 +184,16 @@
     gap: 0.65rem;
 }
 
-.ai {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-}
-
-.ai > div {
-    display: grid;
-    gap: 0.4rem;
-}
-
-.ai > a {
-    flex: 0 0 auto;
-}
-
 @media (width <= 760px) {
     .results {
         grid-template-columns: 1fr;
-    }
-
-    .ai {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .ai > a {
-        text-align: center;
     }
 }
 
 @media (width <= 520px) {
     .hero,
     .section,
-    .state,
-    .ai {
+    .state {
         padding: 1rem;
     }
 

@@ -261,7 +261,7 @@ async function createExport(page: Page) {
     await expect(dialog).not.toBeVisible();
 }
 
-test('all AI routes render a request-free maintenance stub', async ({ page }) => {
+test('removed AI routes return 404 without AI traffic', async ({ page }) => {
     const requests: string[] = [];
     page.on('request', (request) => {
         if (/\/api\/v1\/ai(?:\/|$)/u.test(new URL(request.url()).pathname)) requests.push(request.url());
@@ -275,12 +275,8 @@ test('all AI routes render a request-free maintenance stub', async ({ page }) =>
         '/ai/00000000-0000-4000-8000-000000000001',
         '/ai/appeals/00000000-0000-4000-8000-000000000001',
     ]) {
-        await gotoExact(page, path);
-        await expect(
-            page.getByRole('heading', {
-                name: 'AI-функциональность временно отключена',
-            }),
-        ).toBeVisible();
+        const response = await page.goto(path, { waitUntil: 'domcontentloaded' });
+        expect(response?.status()).toBe(404);
     }
     expect(requests).toEqual([]);
 });

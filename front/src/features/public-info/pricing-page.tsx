@@ -22,7 +22,6 @@ export function PricingPage() {
                 <p className={styles.eyebrow}>Планируйте · готовьте · живите вкуснее</p>
                 <h1>Выберите подходящий тариф</h1>
                 <p>Сравните Free, Plus и Pro. Точную будущую сумму приложение покажет до подтверждения.</p>
-                <p>AI-функциональность и покупка AI-действий временно недоступны.</p>
                 <fieldset className={styles.period}>
                     <legend>Период оплаты</legend>
                     <label>
@@ -60,7 +59,6 @@ export function PricingPage() {
                         <li>Базовое ведение запасов</li>
                         <li>Списки покупок и история</li>
                         <li>Публичное сообщество</li>
-                        <li>Покупные AI-действия</li>
                     </ul>
                     <Link className="button outline" href="/auth/sign-up">
                         Начать бесплатно
@@ -79,7 +77,6 @@ export function PricingPage() {
                     </div>
                     <ul>
                         <li>Всё из Free</li>
-                        <li>40 AI-действий в месяц</li>
                         <li>Семейный доступ — до 4 аккаунтов</li>
                         <li>Общие планы, запасы и покупки</li>
                         <li>Семейные рецепты и заметки</li>
@@ -98,7 +95,6 @@ export function PricingPage() {
                     </div>
                     <ul>
                         <li>Всё из Plus</li>
-                        <li>120 AI-действий в месяц</li>
                         <li>Дневник и цели питания</li>
                         <li>Календарь и напоминания</li>
                         <li>Расширенная аналитика питания</li>
@@ -109,19 +105,10 @@ export function PricingPage() {
                 </article>
             </section>
 
-            <section className={styles['ai-pack']}>
-                <div>
-                    <p className={styles.eyebrow}>На любом тарифе</p>
-                    <h2>40 AI-действий — 199 ₽</h2>
-                    <p>Купленные действия не сгорают и не открывают функции Plus.</p>
-                </div>
-                <p>Покупка временно недоступна.</p>
-            </section>
-
             <section className={styles.trial}>
                 <div>
                     <p className={styles.eyebrow}>Один раз для подходящего профиля</p>
-                    <h2>7 дней Pro без карты + 10 AI-действий</h2>
+                    <h2>7 дней Pro без карты</h2>
                     <p>Перед запуском приложение проверит доступность пробного периода для аккаунта.</p>
                 </div>
                 <Link className="button primary" href="/settings/subscription">

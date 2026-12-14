@@ -120,21 +120,6 @@ test('Free keeps personal basics and blocks family and Pro capabilities with rel
     await expect(page.getByRole('heading', { name: 'Личный дневник доступен в Pro' })).toBeVisible();
 });
 
-test('AI remains disabled without unlocking Plus or Pro', async ({ page }) => {
-    await login(page, 'user1@meal-planner.test');
-    await gotoStable(page, '/ai/balance');
-    await expect(
-        page.getByRole('heading', {
-            name: 'AI-функциональность временно отключена',
-        }),
-    ).toBeVisible();
-
-    await gotoStable(page, '/family');
-    await expect(page.getByText('Для семейных возможностей нужен Plus или Pro.')).toBeVisible();
-    await gotoStable(page, '/finance');
-    await expect(page.getByRole('heading', { name: 'Финансы доступны в Pro' })).toBeVisible();
-});
-
 for (const account of [
     { email: 'plus1@meal-planner.test', role: 'Вы владелец' },
     { email: 'plus2@meal-planner.test', role: 'Вы участник' },

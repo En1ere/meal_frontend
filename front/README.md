@@ -27,4 +27,4 @@ npm run build
 
 Из workspace приложения доступны `contracts:check`, `architecture:check`, `typecheck`, `lint`, `test` и их focused-проверки. Полная ручная матрица находится в `../FRONTEND_TESTING.md`.
 
-AI-функциональность временно отключена: все `/ai/**` показывают request-free заглушку, mock API отвечает `503`, а generated wire-контракты сохранены для контролируемого включения.
+AI-функциональность скрыта из пользовательского интерфейса: `/ai/**` отсутствуют в route tree, mock API отвечает `503`, а generated wire-контракты сохранены для совместимости.
