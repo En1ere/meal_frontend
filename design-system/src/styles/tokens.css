@@ -1,14 +1,15 @@
 :root,
 :root[data-theme='coffee-light'] {
     color-scheme: light;
+
     --mp-color-page: #f7f0e7;
     --mp-color-surface: #fffcf8;
-    --mp-color-surface-raised: #ffffff;
+    --mp-color-surface-raised: #fff;
     --mp-color-text: #34251e;
     --mp-color-text-muted: #6d625d;
     --mp-color-primary: #8b5e3c;
     --mp-color-primary-hover: #70482d;
-    --mp-color-on-primary: #ffffff;
+    --mp-color-on-primary: #fff;
     --mp-color-support: #e7cdb1;
     --mp-color-soft: #f2e7dc;
     --mp-color-border: #d7c4b4;
@@ -30,6 +31,7 @@
 
 :root[data-theme='coffee-dark'] {
     color-scheme: dark;
+
     --mp-color-page: #17120f;
     --mp-color-surface: #241b16;
     --mp-color-surface-raised: #30231c;
@@ -59,9 +61,10 @@
 
 :root[data-theme='nature-light'] {
     color-scheme: light;
+
     --mp-color-page: #f5fff1;
-    --mp-color-surface: #ffffff;
-    --mp-color-surface-raised: #ffffff;
+    --mp-color-surface: #fff;
+    --mp-color-surface-raised: #fff;
     --mp-color-text: #17322a;
     --mp-color-text-muted: #52685f;
     --mp-color-primary: #6ca51f;
@@ -88,6 +91,7 @@
 
 :root[data-theme='nature-dark'] {
     color-scheme: dark;
+
     --mp-color-page: #0e1c18;
     --mp-color-surface: #172a24;
     --mp-color-surface-raised: #1d342c;
@@ -116,8 +120,8 @@
 }
 
 :root {
-    --mp-font-sans: Arial, Helvetica, sans-serif;
-    --mp-font-serif: Georgia, 'Times New Roman', serif;
+    --mp-font-sans: arial, helvetica, sans-serif;
+    --mp-font-serif: georgia, 'Times New Roman', serif;
     --mp-space-1: 0.25rem;
     --mp-space-2: 0.5rem;
     --mp-space-3: 0.75rem;

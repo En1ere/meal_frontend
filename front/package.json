@@ -1,6 +1,6 @@
 {
     "name": "meal-planner-front",
-    "version": "0.0.269",
+    "version": "0.0.270",
     "private": true,
     "type": "module",
     "engines": {
@@ -22,9 +22,15 @@
         "design-route-audit:test": "node --test scripts/design-route-audit-routes.test.mjs",
         "typecheck": "next typegen && tsc -p tsconfig.json --noEmit",
         "test": "npm run build:mocks && node --test dist/test/*.test.js",
-        "lint": "eslint . && prettier --check . && npm run lint:css",
-        "lint:css": "stylelint \"src/**/*.css\"",
-        "format": "prettier --write .",
+        "lint:js": "eslint . --max-warnings 0",
+        "lint:js:fix": "eslint . --fix --max-warnings 0",
+        "lint:css": "stylelint \"{src,../design-system/src}/**/*.css\" --max-warnings 0",
+        "lint:css:fix": "stylelint \"{src,../design-system/src}/**/*.css\" --fix --max-warnings 0",
+        "format:check": "prettier --check . ../design-system/src",
+        "format:fix": "prettier --write . ../design-system/src",
+        "lint": "npm run lint:js && npm run lint:css && npm run format:check",
+        "lint:fix": "npm run lint:js:fix && npm run lint:css:fix && npm run format:fix",
+        "format": "npm run format:fix",
         "contracts:generate": "node scripts/generate-contracts.mjs",
         "contracts:check": "node scripts/generate-contracts.mjs --check",
         "check": "npm run contracts:check && npm run architecture:test && npm run architecture:check && npm run query-keys:test && npm run query-keys:check && npm run transport-requests:test && npm run transport-requests:check && npm run design-route-audit:test && npm run typecheck && npm run lint && npm test"
@@ -33,7 +39,7 @@
         "@meal-planner/design-system": "file:../design-system",
         "@tanstack/react-query": "5.103.2",
         "@zxing/browser": "0.2.1",
-        "next": "16.4.3",
+        "next": "16.5.1",
         "react": "19.3.0",
         "react-dom": "19.3.0",
         "tesseract.js": "7.0.0",
@@ -43,10 +49,11 @@
     },
     "devDependencies": {
         "@eslint/js": "10.0.1",
+        "@stylistic/eslint-plugin": "5.10.0",
         "@types/node": "24.13.6",
         "@types/react": "19.3.0",
         "@types/react-dom": "19.3.0",
-        "eslint": "10.11.0",
+        "eslint": "10.17.0",
         "eslint-plugin-react-hooks": "7.1.1",
         "fake-indexeddb": "6.2.5",
         "globals": "17.12.0",
@@ -57,6 +64,6 @@
         "stylelint": "17.15.0",
         "stylelint-config-standard": "40.0.0",
         "typescript": "6.0.3",
-        "typescript-eslint": "8.70.1"
+        "typescript-eslint": "8.75.0"
     }
 }

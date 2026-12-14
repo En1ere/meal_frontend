@@ -1,6 +1,6 @@
 {
     "name": "meal-frontend",
-    "version": "0.0.52",
+    "version": "0.0.53",
     "private": true,
     "type": "module",
     "workspaces": [
@@ -16,8 +16,10 @@
         "dev": "npm --workspace front run dev",
         "dev:client": "npm --prefix front run dev",
         "start": "npm --workspace front run start",
-        "check": "npm --workspace design-system run check && npm --workspace front run check && npm run ops:readiness && npm run test:ops",
+        "check": "npm run format:check && npm --workspace design-system run check && npm --workspace front run check && npm run ops:readiness && npm run test:ops",
         "build": "npm --workspace front run build",
+        "format:check": "prettier --check . --ignore-path .prettierignore",
+        "format:fix": "prettier --write . --ignore-path .prettierignore",
         "test": "npm --workspace design-system test && npm --workspace front test",
         "test:e2e:front": "node scripts/run-front-e2e-isolated.mjs",
         "test:e2e:front:raw": "playwright test --config playwright.front.config.ts",
@@ -31,6 +33,7 @@
     },
     "devDependencies": {
         "@playwright/test": "1.63.0",
+        "prettier": "3.9.9",
         "react": "19.3.0",
         "react-dom": "19.3.0"
     }

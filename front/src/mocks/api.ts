@@ -14,8 +14,6 @@ import { accountHandle, completeEmailChanges } from './account-api.js';
 import { personalizationHandle, personalizationRow } from './personalization.js';
 import { notificationsHandle } from './notifications.js';
 import { supportHandle } from './support.js';
-import { aiHandle } from './ai.js';
-import { aiAppealsHandle } from './ai-appeals.js';
 import { familyHandle } from './family.js';
 import { subscriptionHandle } from './subscription.js';
 import { proOverviewHandle } from './pro-overview.js';
@@ -326,6 +324,8 @@ export class MockApi {
                     return principal;
                 };
                 const userId = principal()?.principal.id ?? null;
+                if (path === '/api/v1/ai' || path.startsWith('/api/v1/ai/'))
+                    return userId ? fail(503, 'AI_TEMPORARILY_DISABLED') : fail(401);
                 const legalReadFailure = state.limits['e2e:legal-settings-read'];
                 if (
                     path === '/api/v1/settings/legal-consents' &&
@@ -735,30 +735,6 @@ export class MockApi {
                     fail,
                 });
                 if (supportResponse) return supportResponse;
-                const aiAppealsResponse = aiAppealsHandle({
-                    state,
-                    userId: principal()?.principal.id ?? null,
-                    path,
-                    method: request.method,
-                    input: parsed?.success ? parsed.data : body,
-                    now,
-                    success,
-                    fail,
-                });
-                if (aiAppealsResponse) return aiAppealsResponse;
-                const aiResponse = aiHandle({
-                    state,
-                    userId: principal()?.principal.id ?? null,
-                    path,
-                    params,
-                    method: request.method,
-                    query: new URL(request.url).searchParams,
-                    input: parsed?.success ? parsed.data : body,
-                    now,
-                    success,
-                    fail,
-                });
-                if (aiResponse) return aiResponse;
                 if (path.endsWith('/login')) {
                     const input =
                         kind === 'user'

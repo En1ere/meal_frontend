@@ -30,7 +30,6 @@ import {
 import { notificationsStateSchema, createNotificationsState, type NotificationsState } from './notifications.js';
 import { supportStateSchema, createSupportState, type SupportState } from './support.js';
 import { aiStateSchema, createAiState, type AiState } from './ai.js';
-import { aiAppealsStateSchema, createAiAppealsState, type AiAppealsState } from './ai-appeals.js';
 import { familyStateSchema, createFamilyState, type FamilyState } from './family.js';
 import { subscriptionStateSchema, createSubscriptionState, type SubscriptionState } from './subscription.js';
 import { privacyMockSchema, type PrivacyMock } from './privacy.js';
@@ -102,7 +101,6 @@ export interface MockState {
     nutrition: NutritionState;
     moderation: ModerationState;
     accountLifecycle: AccountLifecycleState;
-    aiAppeals: AiAppealsState;
     ownership: OwnershipState;
     exports: ExportsState;
     newsReads: NewsReads;
@@ -139,7 +137,6 @@ export const mockStateSchema: z.ZodType<MockState> = z.strictObject({
     nutrition: nutritionStateSchema.default(createNutritionState),
     moderation: moderationStateSchema.default(createModerationState),
     accountLifecycle: accountLifecycleStateSchema.default(createAccountLifecycleState),
-    aiAppeals: aiAppealsStateSchema.default(createAiAppealsState),
     ownership: ownershipStateSchema.default(createOwnershipState),
     exports: exportsStateSchema.default(createExportsState),
     newsReads: newsReadsSchema.default({}),
@@ -218,7 +215,6 @@ export function createSeed(): MockState {
         nutrition: createNutritionState(),
         moderation: createModerationState(),
         accountLifecycle: createAccountLifecycleState(),
-        aiAppeals: createAiAppealsState(),
         privacy: {},
         ownership: createOwnershipState(),
         exports: createExportsState(),

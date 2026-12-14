@@ -9,7 +9,6 @@ import type { Success } from '../../shared/api/contracts.generated.js';
 import { Skeleton as ArcSkeleton } from '@meal-planner/design-system';
 import { useSession } from '../../entities/session/client.js';
 import { familyKeys } from '../../entities/family/model.js';
-import { aiBalanceKeys } from '../../entities/ai-balance/model.js';
 import { mealPlanKeys } from '../../entities/meal-plan/model.js';
 import { subscriptionKeys } from './query-keys.js';
 import {
@@ -69,7 +68,6 @@ function Content() {
     });
     const refreshRelated = (value: Overview) => {
         queryClient.setQueryData(key, value);
-        void queryClient.invalidateQueries({ queryKey: aiBalanceKeys.forAccount(session.data?.id) });
         void queryClient.invalidateQueries({ queryKey: familyKeys.context(session.data?.id) });
         void queryClient.invalidateQueries({ queryKey: mealPlanKeys.root });
     };

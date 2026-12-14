@@ -22,7 +22,9 @@ async function login(page: Page, email: string) {
     await page.getByRole('button', { name: 'Войти', exact: true }).click();
     await page.waitForURL((url) => url.pathname === '/', { timeout: 60_000 });
     await expect(page.getByRole('button', { name: 'Войти', exact: true })).toHaveCount(0);
-    await expect(page.getByText(/Проверяем сессию/u)).toHaveCount(0, { timeout: 30_000 });
+    await expect(page.getByText(/Проверяем сессию/u)).toHaveCount(0, {
+        timeout: 30_000,
+    });
 }
 
 async function gotoExact(page: Page, path: string) {
@@ -72,7 +74,12 @@ async function expectValidHeading(page: Page, path: string, heading?: string | R
     const landmark = page.locator('main').getByRole('heading', { level: 1 }).filter({ visible: true }).first();
     await expect(landmark).toBeVisible({ timeout: 30_000 });
     if (heading)
-        await expect(page.getByRole('heading', { name: heading, exact: typeof heading === 'string' })).toBeVisible({
+        await expect(
+            page.getByRole('heading', {
+                name: heading,
+                exact: typeof heading === 'string',
+            }),
+        ).toBeVisible({
             timeout: 30_000,
         });
 }
@@ -133,12 +140,14 @@ test('family shopping details use real lists and scoped receipt/purchase fixture
     await expect(page.getByRole('alert').filter({ hasText: 'Покупка недоступна' })).toBeVisible();
 });
 
-test('AI and support dynamic details are opened from real list fixtures', async ({ page }) => {
+test('AI stub and support dynamic details are available', async ({ page }) => {
     await login(page, 'user1@meal-planner.test');
-    const conversation = await dynamicHref(page, '/ai/history', 'a[href^="/ai/"]:has-text("Открыть беседу")');
-    await expectValidHeading(page, conversation);
     await gotoExact(page, `/ai/${missingId}`);
-    await expect(page.getByRole('alert').first()).toBeVisible();
+    await expect(
+        page.getByRole('heading', {
+            name: 'AI-функциональность временно отключена',
+        }),
+    ).toBeVisible();
 
     const support = await dynamicHref(page, '/support', 'a[href^="/support/"]:has(h2)');
     await expectValidHeading(page, support);
@@ -184,9 +193,9 @@ test('finance expense detail is reachable after creation and a missing expense f
     await login(page, 'pro1@meal-planner.test');
     await gotoExact(page, '/finance/expenses');
     await page.getByRole('button', { name: '＋ Добавить расход', exact: true }).click();
-    const form = page
-        .locator('form')
-        .filter({ has: page.getByRole('heading', { name: 'Добавить расход', exact: true }) });
+    const form = page.locator('form').filter({
+        has: page.getByRole('heading', { name: 'Добавить расход', exact: true }),
+    });
     await form.getByLabel('Сумма, ₽').fill('1250');
     await form.getByRole('checkbox').check();
     await form.getByRole('button', { name: 'Сохранить', exact: true }).click();
@@ -206,7 +215,10 @@ test('ownership request detail is reachable after creation, can be cancelled and
     await page.getByRole('button', { name: 'Проверить последствия', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Проверка передачи', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Отправить запрос', exact: true }).click();
-    const requestLink = page.getByRole('link', { name: 'Открыть запрос', exact: true });
+    const requestLink = page.getByRole('link', {
+        name: 'Открыть запрос',
+        exact: true,
+    });
     await expect(requestLink).toBeVisible();
     const requestPath = new URL((await requestLink.getAttribute('href'))!, 'http://localhost:3000').pathname;
     await expectValidHeading(page, requestPath, 'Запрос передачи владения');

@@ -22,6 +22,7 @@ export function PricingPage() {
                 <p className={styles.eyebrow}>Планируйте · готовьте · живите вкуснее</p>
                 <h1>Выберите подходящий тариф</h1>
                 <p>Сравните Free, Plus и Pro. Точную будущую сумму приложение покажет до подтверждения.</p>
+                <p>AI-функциональность и покупка AI-действий временно недоступны.</p>
                 <fieldset className={styles.period}>
                     <legend>Период оплаты</legend>
                     <label>
@@ -114,9 +115,7 @@ export function PricingPage() {
                     <h2>40 AI-действий — 199 ₽</h2>
                     <p>Купленные действия не сгорают и не открывают функции Plus.</p>
                 </div>
-                <Link className="button outline" href="/ai/balance">
-                    Перейти к предпросмотру
-                </Link>
+                <p>Покупка временно недоступна.</p>
             </section>
 
             <section className={styles.trial}>

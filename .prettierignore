@@ -1,0 +1,12 @@
+node_modules/
+tempFiles/
+**/.next/
+**/dist/
+front/contracts/
+front/public/mockServiceWorker.js
+front/public/ocr/
+docs/legal/
+docs/product/
+e2e-front/moderator-actions.spec.ts
+front/next-env.d.ts
+scripts/check-browser-budget.mjs

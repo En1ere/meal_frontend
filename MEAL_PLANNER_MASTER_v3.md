@@ -32,7 +32,7 @@
 - [Глоссарий](docs/product/glossary.md)
 - [Открытые production-вопросы](docs/product/open-questions.md)
 
-Экранные нормы находятся в `docs/product/screens-*.md`. Полная ручная проверка всего реализованного функционала, ролей, тарифов, API и corner cases — в [TESTs.md](TESTs.md).
+Экранные нормы находятся в `docs/product/screens-*.md`. Актуальная ручная приёмка пользовательского приложения — в [FRONTEND_TESTING.md](FRONTEND_TESTING.md).
 
 ## Юридический статус
 

@@ -54,7 +54,7 @@
     background: var(--surface);
 }
 
-.link[aria-current="page"] {
+.link[aria-current='page'] {
     color: var(--accent);
     background: var(--soft);
 }

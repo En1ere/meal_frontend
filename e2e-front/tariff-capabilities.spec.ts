@@ -30,7 +30,9 @@ async function login(page: Page, email: string) {
     await page.getByLabel('Пароль', { exact: true }).fill('1');
     await page.getByRole('button', { name: 'Войти', exact: true }).click();
     await expect.poll(() => new URL(page.url()).pathname, { timeout: 60_000 }).toBe('/');
-    await expect(page.getByRole('link', { name: /^Профиль:/u })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('link', { name: /^Профиль:/u })).toBeVisible({
+        timeout: 30_000,
+    });
 }
 
 async function gotoStable(page: Page, path: string) {
@@ -101,9 +103,16 @@ test('Free keeps personal basics and blocks family and Pro capabilities with rel
     await gotoStable(page, '/finance');
     await expect(page.getByRole('heading', { name: 'Финансы доступны в Pro' })).toBeVisible();
     await gotoStable(page, '/diary');
-    await expect(page.getByRole('heading', { name: 'Дневник заблокирован настройкой согласия' })).toBeVisible();
+    await expect(
+        page.getByRole('heading', {
+            name: 'Дневник заблокирован настройкой согласия',
+        }),
+    ).toBeVisible();
     await page.getByRole('link', { name: 'Открыть документы и согласия' }).click();
-    const healthConsent = page.getByRole('region', { name: 'Данные о здоровье и питании', exact: true });
+    const healthConsent = page.getByRole('region', {
+        name: 'Данные о здоровье и питании',
+        exact: true,
+    });
     await healthConsent.getByRole('button', { name: 'Ознакомился и согласен', exact: true }).click();
     await healthConsent.getByRole('button', { name: 'Отозвать', exact: true }).waitFor();
     await page.getByRole('link', { name: 'Вернуться к функции', exact: true }).click();
@@ -111,18 +120,14 @@ test('Free keeps personal basics and blocks family and Pro capabilities with rel
     await expect(page.getByRole('heading', { name: 'Личный дневник доступен в Pro' })).toBeVisible();
 });
 
-test('Free plus AI40 gains purchased actions without unlocking Plus or Pro', async ({ page }) => {
+test('AI remains disabled without unlocking Plus or Pro', async ({ page }) => {
     await login(page, 'user1@meal-planner.test');
     await gotoStable(page, '/ai/balance');
-    const purchased = page.getByRole('heading', { name: 'Купленные' }).locator('..');
-    const beforeText = await purchased.innerText();
-    const before = /(?<available>\d+) доступно из (?<granted>\d+)/u.exec(beforeText)?.groups;
-    expect(before, `unexpected purchased bucket: ${beforeText}`).toBeTruthy();
-    await page.getByRole('button', { name: 'Провести тестовую покупку' }).click();
-    await expect(page.getByText('Тестовый пакет начислен. Реального списания денег не было.')).toBeVisible();
-    await expect(purchased).toContainText(
-        `${Number(before!.available) + 40} доступно из ${Number(before!.granted) + 40}`,
-    );
+    await expect(
+        page.getByRole('heading', {
+            name: 'AI-функциональность временно отключена',
+        }),
+    ).toBeVisible();
 
     await gotoStable(page, '/family');
     await expect(page.getByText('Для семейных возможностей нужен Plus или Pro.')).toBeVisible();

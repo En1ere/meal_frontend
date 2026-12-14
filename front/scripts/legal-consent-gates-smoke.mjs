@@ -98,44 +98,8 @@ try {
     await loginFresh();
 
     await goto('/ai');
-    const personal = page.getByRole('checkbox', {
-        name: 'Использовать разрешённые данные профиля и личных запасов',
-    });
-    await page.getByText('Личные данные для AI заблокированы', { exact: true }).waitFor();
-    assert.equal(await personal.isDisabled(), true);
-    pass('AI personal-data option is blocked and explains how to grant consent');
-
-    await page.getByRole('link', { name: 'Открыть документы и согласия', exact: true }).click();
-    await page.waitForURL('**/settings/privacy?consent=ai_data_access&returnTo=/ai');
-    const consentCard = page.getByRole('region', { name: 'Использование личных данных в AI', exact: true });
-    await consentCard.getByRole('button', { name: 'Ознакомился и согласен', exact: true }).click();
-    await consentCard.getByRole('button', { name: 'Отозвать', exact: true }).waitFor();
-    await page.getByRole('link', { name: 'Вернуться к функции', exact: true }).click();
-    await page.waitForURL(origin + '/ai');
-    assert.equal(await personal.isEnabled(), true);
-    await personal.check();
-    assert.equal(await personal.isChecked(), true);
-    pass('granting AI consent returns to the feature and enables personal data');
-
-    await goto('/settings/privacy?consent=ai_data_access&returnTo=/ai');
-    await consentCard.getByRole('button', { name: 'Отозвать', exact: true }).click();
-    await consentCard.getByRole('button', { name: 'Ознакомился и согласен', exact: true }).waitFor();
-    await page.getByRole('link', { name: 'Вернуться к функции', exact: true }).click();
-    await page.waitForURL(origin + '/ai');
-    assert.equal(await personal.isDisabled(), true);
-    assert.equal(await personal.isChecked(), false);
-    await page.getByText('Личные данные для AI заблокированы', { exact: true }).waitFor();
-    await goto('/settings/privacy?consent=ai_data_access&returnTo=/ai');
-    await consentCard.waitFor();
-    await page.waitForTimeout(750);
-    await consentCard.getByRole('button', { name: 'Ознакомился и согласен', exact: true }).click();
-    await consentCard.getByRole('button', { name: 'Отозвать', exact: true }).waitFor();
-    await page.getByRole('link', { name: 'Вернуться к функции', exact: true }).click();
-    await page.waitForURL(origin + '/ai');
-    assert.equal(await personal.isEnabled(), true);
-    await personal.check();
-    assert.equal(await personal.isChecked(), true);
-    pass('revoking AI consent blocks and clears personal data; reaccepting enables it again');
+    await page.getByRole('heading', { name: 'AI-функциональность временно отключена', exact: true }).waitFor();
+    pass('AI route renders the request-free maintenance stub');
 
     await resetSession();
     await goto('/settings/preferences');

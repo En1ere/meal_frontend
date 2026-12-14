@@ -38,7 +38,9 @@ async function loginModerator(page: Page) {
     await expect(saved).toBeVisible();
     await saved.check();
     await page.getByRole('button', { name: 'Продолжить' }).click();
-    await page.waitForURL((url) => url.pathname === '/moderation', { timeout: 60_000 });
+    await page.waitForURL((url) => url.pathname === '/moderation', {
+        timeout: 60_000,
+    });
 }
 
 async function gotoExact(page: Page, path: string, expectedStatus = 200) {
@@ -46,7 +48,10 @@ async function gotoExact(page: Page, path: string, expectedStatus = 200) {
     let lastError: unknown;
     for (let attempt = 1; attempt <= 3; attempt += 1) {
         try {
-            response = await page.goto(path, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+            response = await page.goto(path, {
+                waitUntil: 'domcontentloaded',
+                timeout: 60_000,
+            });
             lastError = undefined;
             break;
         } catch (error) {
@@ -120,38 +125,6 @@ test('family note fixtures enforce family access and edit states', async ({ page
     await expect(page.getByRole('alert').filter({ hasText: 'Заметка не найдена.' }).first()).toBeVisible();
     await gotoExact(page, `/family/notes/${missingId}/edit`);
     await expect(page.getByRole('alert').filter({ hasText: 'Заметка недоступна.' }).first()).toBeVisible();
-});
-
-test('AI appeal fixture creates a replay-safe valid dynamic detail and stays private', async ({
-    browser,
-}, testInfo) => {
-    const { viewport, userAgent, deviceScaleFactor, isMobile, hasTouch } = testInfo.project.use;
-    const contextOptions = {
-        baseURL: 'http://localhost:3000',
-        viewport,
-        userAgent,
-        deviceScaleFactor,
-        isMobile,
-        hasTouch,
-    };
-    const ownerContext = await browser.newContext(contextOptions);
-    const owner = await ownerContext.newPage();
-    await login(owner, 'user1@meal-planner.test');
-    await gotoExact(owner, '/ai/appeals');
-    await expect(owner.getByText('Ограничение по правилам безопасного использования AI')).toBeVisible();
-    await owner.getByLabel('Объяснение').fill('Прошу пересмотреть ограничение и проверить контекст.');
-    await owner.getByRole('button', { name: 'Отправить на рассмотрение' }).click();
-    await owner.waitForURL(/\/ai\/appeals\/[0-9a-f-]{36}$/u);
-    const detailPath = new URL(owner.url()).pathname;
-    await expect(owner.getByRole('heading', { name: 'Апелляция по ограничению AI' })).toBeVisible();
-
-    const foreignContext = await browser.newContext(contextOptions);
-    const foreign = await foreignContext.newPage();
-    await login(foreign, 'user2@meal-planner.test');
-    await gotoExact(foreign, detailPath);
-    await expect(foreign.getByRole('heading', { name: 'Апелляция недоступна' })).toBeVisible();
-    await foreignContext.close();
-    await ownerContext.close();
 });
 
 test('moderator dynamic fixtures cover all queues and reject an invalid queue', async ({ page }) => {

@@ -3,9 +3,15 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const css = await readFile(new URL('../src/styles/tokens.css', import.meta.url), 'utf8');
-const authShellCss = await readFile(new URL('../src/components/AuthShell/AuthShell.module.css', import.meta.url), 'utf8');
+const authShellCss = await readFile(
+    new URL('../src/components/AuthShell/AuthShell.module.css', import.meta.url),
+    'utf8',
+);
 const authShellSource = await readFile(new URL('../src/components/AuthShell/AuthShell.tsx', import.meta.url), 'utf8');
-const serviceShellCss = await readFile(new URL('../src/components/ServiceShell/ServiceShell.module.css', import.meta.url), 'utf8');
+const serviceShellCss = await readFile(
+    new URL('../src/components/ServiceShell/ServiceShell.module.css', import.meta.url),
+    'utf8',
+);
 
 for (const theme of ['coffee-light', 'coffee-dark', 'nature-light', 'nature-dark']) {
     test(`${theme} exposes its semantic token block`, () => {
@@ -22,7 +28,7 @@ test('service surfaces inherit native controls from the selected theme', () => {
     assert.doesNotMatch(authShellCss, /color-scheme\s*:/);
     assert.doesNotMatch(serviceShellCss, /color-scheme\s*:/);
     assert.doesNotMatch(authShellSource, /styles\.service|\bundefined\b/);
-    assert.match(authShellSource, /data-service=\{service \? 'true' : 'false'\}/);
+    assert.match(authShellSource, /data-service=\{service \? ["']true["'] : ["']false["']\}/);
 });
 
 test('service shell uses semantic typography, overlay and accessible navigation targets', () => {

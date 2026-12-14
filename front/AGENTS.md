@@ -1,15 +1,16 @@
-# Правила frontend
+# Карта приложения `front`
 
-Сначала применяются корневые `AGENTS.md`, продуктовая спецификация и `TESTs.md`.
+- `src/app` — Next App Router, layouts, metadata и composition root.
+- `src/widgets` — оболочки и междоменные композиции.
+- `src/features` — пользовательские сценарии и публичные `client.ts`/`server.ts`/`index.ts`.
+- `src/entities` — устойчивые модели и query keys.
+- `src/shared` — transport, runtime, config, storage и общие UI-примитивы.
+- `src/mocks` — development/test adapters; не production API.
+- `contracts` — снимки OpenAPI и тестовые контрактные данные.
+- `test` — unit, contract и architecture tests.
+- `scripts` — генераторы и quality gates.
 
-- Соблюдать Next App Router, существующие границы server/client, Query/Zustand и API-клиент.
-- Переиспользовать design-system; не копировать примитивы в `src/ui`.
-- Для каждого действия покрывать loading, empty, validation, forbidden, conflict, timeout/offline, unknown outcome, retry и reload/readback.
-- Не терять пользовательский draft при сетевой ошибке или неопределённом результате.
-- Тариф, роль, family scope и consent проверяются перед эффектом. Заблокированная функция объясняет причину и даёт переход к нужному соглашению/настройке.
-- Не объявлять provider-bound действие успешным на основании mock-ответа.
-- Изменения маршрутов или контрактов синхронизировать с E2E и `../TESTs.md`.
-- После изменения повысить patch-версию `front`, обновить lock и `version-list.md`.
+Запуск — `../README.md`; границы — `../ARCHITECTURE.md`; приёмка — `../FRONTEND_TESTING.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
@@ -20,3 +21,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

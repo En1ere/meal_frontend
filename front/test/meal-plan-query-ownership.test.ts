@@ -70,7 +70,6 @@ void test('meal-plan and subscription consumers use exact owners without changin
     assert.match(adapter, /'POST \/api\/v1\/meal-plan\/shopping-commit'/u);
 
     assert.match(subscription, /queryKey: mealPlanKeys\.root/u);
-    assert.match(subscription, /queryKey: aiBalanceKeys\.forAccount\(session\.data\?\.id\)/u);
     assert.match(subscription, /queryKey: familyKeys\.context\(session\.data\?\.id\)/u);
     assert.match(subscription, /expectedVersion: version/u);
     assert.match(subscription, /idempotencyKey: commitKey\.current/u);

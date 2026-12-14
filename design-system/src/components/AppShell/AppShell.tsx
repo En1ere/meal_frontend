@@ -57,10 +57,7 @@ function NavItem({
         ...(onClick ? { onClick } : {}),
         children: (
             <>
-                <AppIcon
-                    name={item.icon}
-                    className={styles.icon}
-                />
+                <AppIcon name={item.icon} className={styles.icon} />
                 <span className={styles.itemLabel}>{item.label}</span>
                 {item.badge && <span className={styles.badge}>{item.badge}</span>}
             </>
@@ -125,28 +122,14 @@ export function AppShell({
     const moreActive = mobileMore.some((group) => group.items.some((item) => item.active));
     return (
         <div className={`${styles.shell} ${collapsed ? styles.collapsed : ''}`.trim()}>
-            <aside
-                className={styles.sidebar}
-                aria-label="Боковая навигация"
-            >
+            <aside className={styles.sidebar} aria-label="Боковая навигация">
                 <div className={styles.brand}>{brand}</div>
-                <nav
-                    className={styles.sidebarNav}
-                    aria-label="Основная навигация"
-                >
+                <nav className={styles.sidebarNav} aria-label="Основная навигация">
                     {navigation.map((group) => (
-                        <section
-                            className={styles.navGroup}
-                            key={group.label}
-                            aria-label={group.label}
-                        >
+                        <section className={styles.navGroup} key={group.label} aria-label={group.label}>
                             <p className={styles.groupLabel}>{group.label}</p>
                             {group.items.map((item) => (
-                                <NavItem
-                                    key={item.href}
-                                    item={item}
-                                    renderLink={renderLink}
-                                />
+                                <NavItem key={item.href} item={item} renderLink={renderLink} />
                             ))}
                         </section>
                     ))}
@@ -170,23 +153,13 @@ export function AppShell({
                     <div className={styles.search}>{search}</div>
                     <div className={styles.utilities}>{utilities}</div>
                 </header>
-                <main
-                    id="main"
-                    className={`${styles.content} ${contentClassName}`.trim()}
-                >
+                <main id="main" className={`${styles.content} ${contentClassName}`.trim()}>
                     {children}
                 </main>
             </div>
-            <nav
-                className={styles.mobileDock}
-                aria-label="Мобильная навигация"
-            >
+            <nav className={styles.mobileDock} aria-label="Мобильная навигация">
                 {mobilePrimary.map((item) => (
-                    <NavItem
-                        key={item.href}
-                        item={item}
-                        renderLink={renderLink}
-                    />
+                    <NavItem key={item.href} item={item} renderLink={renderLink} />
                 ))}
                 <button
                     ref={moreButtonRef}
@@ -195,10 +168,7 @@ export function AppShell({
                     onClick={() => setMoreOpen(true)}
                     aria-expanded={moreOpen}
                 >
-                    <AppIcon
-                        name="more"
-                        className={styles.icon}
-                    />
+                    <AppIcon name="more" className={styles.icon} />
                     <span className={styles.itemLabel}>Ещё</span>
                 </button>
             </nav>
@@ -216,27 +186,16 @@ export function AppShell({
                         aria-modal="true"
                         aria-labelledby="app-more-title"
                     >
-                        <div
-                            className={styles.drawerHandle}
-                            aria-hidden="true"
-                        />
+                        <div className={styles.drawerHandle} aria-hidden="true" />
                         <header className={styles.drawerHeader}>
                             <h2 id="app-more-title">Ещё</h2>
-                            <button
-                                type="button"
-                                onClick={() => setMoreOpen(false)}
-                                aria-label="Закрыть меню"
-                            >
+                            <button type="button" onClick={() => setMoreOpen(false)} aria-label="Закрыть меню">
                                 <AppIcon name="close" />
                             </button>
                         </header>
                         <div className={styles.drawerContent}>
                             {mobileMore.map((group) => (
-                                <section
-                                    className={styles.drawerGroup}
-                                    key={group.label}
-                                    aria-label={group.label}
-                                >
+                                <section className={styles.drawerGroup} key={group.label} aria-label={group.label}>
                                     <h3>{group.label}</h3>
                                     <div className={styles.drawerItems}>
                                         {group.items.map((item) => (

@@ -11,15 +11,25 @@ async function installFetchHarness(page: Page) {
             const url = new URL(input instanceof Request ? input.url : String(input), window.location.origin);
             const raw = localStorage.getItem(`e2e-fault:${url.pathname}`);
             if (raw) {
-                const fault = JSON.parse(raw) as { kind: '503' | 'malformed'; remaining: number };
+                const fault = JSON.parse(raw) as {
+                    kind: '503' | 'malformed';
+                    remaining: number;
+                };
                 if (fault.remaining > 0) {
                     fault.remaining -= 1;
                     localStorage.setItem(`e2e-fault:${url.pathname}`, JSON.stringify(fault));
                     if (fault.kind === 'malformed')
-                        return Response.json({ data: { malformed: true }, meta: { requestId: crypto.randomUUID() } });
+                        return Response.json({
+                            data: { malformed: true },
+                            meta: { requestId: crypto.randomUUID() },
+                        });
                     return Response.json(
                         {
-                            error: { code: 'UPSTREAM_UNAVAILABLE', message: 'Временная ошибка', details: null },
+                            error: {
+                                code: 'UPSTREAM_UNAVAILABLE',
+                                message: 'Временная ошибка',
+                                details: null,
+                            },
                             meta: { requestId: crypto.randomUUID() },
                         },
                         { status: 503 },
@@ -37,10 +47,6 @@ async function setFault(page: Page, path: string, kind: '503' | 'malformed', rem
             localStorage.setItem(`e2e-fault:${faultPath}`, JSON.stringify({ kind: faultKind, remaining: count })),
         { faultPath: path, faultKind: kind, count: remaining },
     );
-}
-
-async function clearFault(page: Page, path: string) {
-    await page.evaluate((faultPath) => localStorage.removeItem(`e2e-fault:${faultPath}`), path);
 }
 
 async function ensureServiceWorker(page: Page) {
@@ -73,8 +79,12 @@ async function login(page: Page, email = 'pro1@meal-planner.test') {
     await page.getByRole('button', { name: 'Войти', exact: true }).click();
     await expect.poll(() => new URL(page.url()).pathname, { timeout: 60_000 }).toBe('/');
     await expect(page.getByRole('button', { name: 'Войти', exact: true })).toHaveCount(0);
-    await expect(page.getByText(/Проверяем сессию/u)).toHaveCount(0, { timeout: 30_000 });
-    await expect(page.getByRole('link', { name: /^Профиль:/u })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Проверяем сессию/u)).toHaveCount(0, {
+        timeout: 30_000,
+    });
+    await expect(page.getByRole('link', { name: /^Профиль:/u })).toBeVisible({
+        timeout: 30_000,
+    });
 }
 
 async function logout(page: Page) {
@@ -124,15 +134,7 @@ async function gotoExact(page: Page, path: string) {
 
 async function updateState(
     page: Page,
-    mutation:
-        | 'ai-consent-on'
-        | 'ai-consent-off'
-        | 'special-consent-on'
-        | 'exhaust-ai'
-        | 'bump-ai-history'
-        | 'partial-nutrition'
-        | 'former-pro'
-        | 'export-ready-short',
+    mutation: 'special-consent-on' | 'partial-nutrition' | 'former-pro' | 'export-ready-short',
 ) {
     await page.evaluate(
         async ({ name, mutation: kind }) => {
@@ -149,27 +151,11 @@ async function updateState(
                 read.onsuccess = () => {
                     const state = read.result;
                     const user = state.users.find((candidate: { login: string }) => candidate.login === 'pro1');
-                    if (kind === 'ai-consent-on' || kind === 'ai-consent-off' || kind === 'special-consent-on') {
-                        const consentKind = kind === 'special-consent-on' ? 'special_category' : 'ai_data_access';
-                        const consent = state.legal[user.id].consents[consentKind];
-                        consent.enabled = kind !== 'ai-consent-off';
+                    if (kind === 'special-consent-on') {
+                        const consent = state.legal[user.id].consents.special_category;
                         consent.revision += 1;
+                        consent.enabled = true;
                         consent.changedAt = new Date().toISOString();
-                    }
-                    if (kind === 'exhaust-ai') {
-                        for (const bucket of state.ai.buckets)
-                            if (bucket.userId === user.id || bucket.familyId) {
-                                bucket.balance = 0;
-                                bucket.available = 0;
-                                bucket.reserved = 0;
-                            }
-                    }
-                    if (kind === 'bump-ai-history') {
-                        const item = state.ai.history.find(
-                            (candidate: { userId: string; archived: boolean }) =>
-                                candidate.userId === user.id && !candidate.archived,
-                        );
-                        item.version += 1;
                     }
                     if (kind === 'partial-nutrition') {
                         const entry = [...state.diary.entries]
@@ -242,7 +228,10 @@ async function rawRequest(page: Page, method: 'GET' | 'POST' | 'PUT', path: stri
         async ({ method: requestMethod, path: requestPath, body: requestBody, ifMatch: expectedVersion }) => {
             const headers: Record<string, string> = {};
             if (requestMethod !== 'GET') {
-                const csrfResponse = await fetch('/api/v1/auth/csrf', { credentials: 'include', cache: 'no-store' });
+                const csrfResponse = await fetch('/api/v1/auth/csrf', {
+                    credentials: 'include',
+                    cache: 'no-store',
+                });
                 const csrf = (await csrfResponse.json()) as { data: { token: string } };
                 headers['content-type'] = 'application/json';
                 headers['x-csrf-token'] = csrf.data.token;
@@ -261,18 +250,6 @@ async function rawRequest(page: Page, method: 'GET' | 'POST' | 'PUT', path: stri
     );
 }
 
-async function createAiConversation(page: Page, personal = false) {
-    await gotoExact(page, '/ai');
-    await page.getByLabel('Запрос').fill(`Проверка AI ${crypto.randomUUID()}`);
-    if (personal) await page.getByLabel('Использовать разрешённые данные профиля и личных запасов').check();
-    await page.getByLabel('Я принимаю правила использования и списания AI-действий').check();
-    await page.getByRole('button', { name: 'Рассчитать стоимость' }).click();
-    await expect(page.getByRole('heading', { name: 'Подтвердите запуск' })).toBeVisible();
-    await page.getByRole('button', { name: 'Подтвердить и запустить' }).click();
-    await page.waitForURL(/\/ai\/[0-9a-f-]{36}$/u);
-    return new URL(page.url()).pathname;
-}
-
 async function createExport(page: Page) {
     await gotoExact(page, '/exports');
     await page.getByRole('button', { name: 'Проверить состав', exact: true }).click();
@@ -284,145 +261,44 @@ async function createExport(page: Page) {
     await expect(dialog).not.toBeVisible();
 }
 
-test('AI catalog exposes every supported task and malformed capabilities fail closed with recovery', async ({
-    page,
-}) => {
+test('all AI routes render a request-free maintenance stub', async ({ page }) => {
+    const requests: string[] = [];
+    page.on('request', (request) => {
+        if (/\/api\/v1\/ai(?:\/|$)/u.test(new URL(request.url()).pathname)) requests.push(request.url());
+    });
     await login(page);
-    await gotoExact(page, '/ai');
-    const expected = [
-        'Кулинарный вопрос · 1 AI-действие',
-        'Подбор замены · 1 AI-действие',
-        'Совет по хранению · 1 AI-действие',
-        'Извлечение ингредиентов · 1 AI-действие',
-        'Классификация продукта · 1 AI-действие',
-        'Рецепт из запасов · 2 AI-действия',
-        'Расчёт КБЖУ · 2 AI-действия',
-        'Персональная рекомендация · 2 AI-действия',
-        'Подбор напитка · 2 AI-действия',
-        'Порции и стоимость · 2 AI-действия',
-        'Адаптация рецепта · 2 AI-действия',
-        'Список покупок · 3 AI-действия',
-        'Анализ реестра · 3 AI-действия',
-        'Саммаризация отзывов · 3 AI-действия',
-        'План питания · 4 AI-действия',
-        'Анализ сезонности · 4 AI-действия',
-        'Меню для события · 4 AI-действия',
-        'Анализ документа · 5 AI-действий',
-    ];
-    await expect(page.getByLabel('Задача').locator('option')).toHaveText(expected);
-
-    await setFault(page, '/api/v1/ai/capabilities', 'malformed', 4);
-    await gotoExact(page, '/ai');
-    const alert = page.getByRole('alert').filter({ hasText: 'Не удалось загрузить возможности AI' });
-    await expect(alert).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Рассчитать стоимость' })).toBeDisabled();
-    await clearFault(page, '/api/v1/ai/capabilities');
-    await alert.getByRole('button', { name: 'Повторить' }).click();
-    await expect(page.getByLabel('Задача').locator('option')).toHaveCount(expected.length);
-});
-
-test('AI conversation grants two clarifications and archive conflicts require explicit refresh', async ({ page }) => {
-    await login(page);
-    const conversationPath = await createAiConversation(page);
-    const reply = page.getByLabel('Уточнение по той же цели');
-    await reply.fill('Первое уточнение');
-    await page.getByRole('button', { name: 'Отправить' }).click();
-    await expect(page.getByText('Включено уточнений: 1 из 2.')).toBeVisible();
-    await reply.fill('Второе уточнение');
-    await page.getByRole('button', { name: 'Отправить' }).click();
-    await expect(page.getByText('Два уточнения использованы.', { exact: false })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Отправить' })).toBeDisabled();
-
-    await gotoExact(page, '/ai/history');
-    const title = await page
-        .locator(`a[href="${conversationPath}"]`)
-        .locator('..')
-        .locator('..')
-        .getByRole('heading')
-        .innerText();
-    const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: title }) });
-    await updateState(page, 'bump-ai-history');
-    await card.getByRole('button', { name: 'Архивировать' }).click();
-    const stale = page.getByRole('alert').filter({ hasText: 'Не удалось подтвердить изменение архива' });
-    await expect(stale).toBeVisible();
-    await stale.getByRole('button', { name: 'Проверить статус' }).click();
-    await card.getByRole('button', { name: 'Архивировать' }).click();
-    await page.getByLabel('Показывать').selectOption('archived');
-    await expect(page.getByRole('heading', { name: title })).toBeVisible();
-});
-
-test('AI consent revocation during a clarification offers recovery without losing the draft', async ({ page }) => {
-    await login(page);
-    await updateState(page, 'ai-consent-on');
-    await createAiConversation(page, true);
-    const reply = page.getByLabel('Уточнение по той же цели');
-    await reply.fill('Не теряйте этот текст');
-    await updateState(page, 'ai-consent-off');
-    await page.getByRole('button', { name: 'Отправить' }).click();
-    const alert = page.getByRole('alert').filter({ hasText: 'Согласие на использование личных данных отозвано' });
-    await expect(alert).toBeVisible();
-    await expect(alert.getByRole('link', { name: 'Ознакомиться и согласиться' })).toHaveAttribute(
-        'href',
-        /\/settings\/privacy\?consent=ai_data_access/u,
-    );
-    await expect(reply).toHaveValue('Не теряйте этот текст');
-});
-
-test('AI quota race and malformed provider response fail closed and preserve the preview', async ({ page }) => {
-    await login(page);
-    await gotoExact(page, '/ai');
-    await page.getByLabel('Запрос').fill('Проверка гонки баланса');
-    await page.getByLabel('Я принимаю правила использования и списания AI-действий').check();
-    await page.getByRole('button', { name: 'Рассчитать стоимость' }).click();
-    await expect(page.getByRole('heading', { name: 'Подтвердите запуск' })).toBeVisible();
-    await updateState(page, 'exhaust-ai');
-    await page.getByRole('button', { name: 'Подтвердить и запустить' }).click();
-    await expect(page.getByRole('alert').filter({ hasText: 'Запуск не выполнен' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Подтвердите запуск' })).toBeVisible();
-
-    await gotoExact(page, '/ai/balance');
-    await page.getByRole('button', { name: 'Провести тестовую покупку' }).click();
-    await expect(page.getByText('Тестовый пакет начислен. Реального списания денег не было.')).toBeVisible();
-    await gotoExact(page, '/ai');
-    await page.getByLabel('Запрос').fill('Проверка ответа провайдера');
-    await page.getByLabel('Я принимаю правила использования и списания AI-действий').check();
-    await page.getByRole('button', { name: 'Рассчитать стоимость' }).click();
-    await setFault(page, '/api/v1/ai/run', 'malformed');
-    await page.getByRole('button', { name: 'Подтвердить и запустить' }).click();
-    await expect(page.getByRole('alert').filter({ hasText: 'Запуск не выполнен' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Подтвердите запуск' })).toBeVisible();
-});
-
-test('AI appeal keeps its explanation after 503 and succeeds only after an explicit retry', async ({ page }) => {
-    await login(page, 'user1@meal-planner.test');
-    await gotoExact(page, '/ai/appeals');
-    const explanation = page.getByLabel('Объяснение');
-    await explanation.fill('Прошу проверить контекст ограничения повторно.');
-    await setFault(page, '/api/v1/ai/appeals', '503');
-    await page.getByRole('button', { name: 'Отправить на рассмотрение' }).click();
-    await expect(page.getByRole('alert').filter({ hasText: 'Не удалось подтвердить отправку' })).toBeVisible();
-    await expect(explanation).toHaveValue('Прошу проверить контекст ограничения повторно.');
-    await page.getByRole('button', { name: 'Отправить на рассмотрение' }).click();
-    await page.waitForURL(/\/ai\/appeals\/[0-9a-f-]{36}$/u);
-    await expect(page.getByRole('heading', { name: 'Апелляция по ограничению AI' })).toBeVisible();
-    const reply = page.getByLabel('Дополнить обращение');
-    await reply.fill('Дополняю обращение после проверки деталей.');
-    await page.getByRole('button', { name: 'Отправить', exact: true }).click();
-    await expect(page.getByText('Дополняю обращение после проверки деталей.')).toBeVisible();
-    await expect(reply).toHaveValue('');
-    await gotoExact(page, '/ai/appeals');
-    await expect(page.getByRole('heading', { name: 'История апелляций' })).toBeVisible();
-    await expect(page.locator('a[href^="/ai/appeals/"]')).toHaveCount(1);
+    for (const path of [
+        '/ai',
+        '/ai/history',
+        '/ai/balance',
+        '/ai/appeals',
+        '/ai/00000000-0000-4000-8000-000000000001',
+        '/ai/appeals/00000000-0000-4000-8000-000000000001',
+    ]) {
+        await gotoExact(page, path);
+        await expect(
+            page.getByRole('heading', {
+                name: 'AI-функциональность временно отключена',
+            }),
+        ).toBeVisible();
+    }
+    expect(requests).toEqual([]);
 });
 
 test('special-category consent gates diary and analytics and diary date navigation survives DST', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-03-29T00:30:00.000Z'));
     await login(page);
     await gotoExact(page, '/diary');
-    await expect(page.getByRole('heading', { name: 'Дневник заблокирован настройкой согласия' })).toBeVisible();
+    await expect(
+        page.getByRole('heading', {
+            name: 'Дневник заблокирован настройкой согласия',
+        }),
+    ).toBeVisible();
     await gotoExact(page, '/diary/analytics');
     await expect(
-        page.getByRole('heading', { name: 'Аналитика дневника заблокирована настройкой согласия' }),
+        page.getByRole('heading', {
+            name: 'Аналитика дневника заблокирована настройкой согласия',
+        }),
     ).toBeVisible();
     await updateState(page, 'special-consent-on');
     await gotoExact(page, '/diary');
@@ -551,15 +427,17 @@ test('ready export expires in place, download fails closed and another user cann
     await createExport(page);
     await updateState(page, 'export-ready-short');
     await gotoExact(page, '/exports');
-    const job = page
-        .getByRole('article')
-        .filter({ has: page.getByRole('heading', { name: 'Основные данные', exact: true }) });
+    const job = page.getByRole('article').filter({
+        has: page.getByRole('heading', { name: 'Основные данные', exact: true }),
+    });
     const download = job.getByRole('button', { name: 'Скачать JSON' });
     await expect(download).toBeEnabled();
     await download.click();
     await expect(job.getByRole('alert').filter({ hasText: 'Защищённое скачивание пока недоступно' })).toBeVisible();
 
-    await expect(job.getByText('Срок скачивания истёк')).toBeVisible({ timeout: 20_000 });
+    await expect(job.getByText('Срок скачивания истёк')).toBeVisible({
+        timeout: 20_000,
+    });
     await expect(download).toBeDisabled();
     await expect(job.getByRole('link', { name: 'Проверить состав заново' })).toBeVisible();
 

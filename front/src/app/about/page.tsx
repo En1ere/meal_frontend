@@ -91,7 +91,7 @@ export default function AboutPage() {
                     <Link href="/ai">
                         <AppIcon name="ai" />
                         <span>
-                            <strong>AI-помощник</strong>Помощь в сценариях вашего тарифа; нужны доступные AI-действия.
+                            <strong>AI-помощник</strong>Временно отключён; раздел показывает информационную заглушку.
                         </span>
                     </Link>
                     <Link href="/family">

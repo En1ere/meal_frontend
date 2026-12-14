@@ -50,16 +50,9 @@ export function ServiceShell({ brand, context, navigation, renderLink, themeCont
     const closeDialog = () => setOpen(false);
 
     const navigationView = (onSelect?: () => void) => (
-        <nav
-            className={styles.navigation}
-            aria-label="Разделы администрирования"
-        >
+        <nav className={styles.navigation} aria-label="Разделы администрирования">
             {navigation.map((group) => (
-                <section
-                    className={styles.group}
-                    key={group.label}
-                    aria-label={group.label}
-                >
+                <section className={styles.group} key={group.label} aria-label={group.label}>
                     <h2>{group.label}</h2>
                     {group.items.map((item) => (
                         <Fragment key={item.href}>
@@ -90,20 +83,11 @@ export function ServiceShell({ brand, context, navigation, renderLink, themeCont
                     {brand}
                     <p className={styles.context}>{context}</p>
                 </div>
-                <button
-                    ref={triggerRef}
-                    type="button"
-                    onClick={() => setOpen(true)}
-                    aria-expanded={open}
-                >
+                <button ref={triggerRef} type="button" onClick={() => setOpen(true)} aria-expanded={open}>
                     Меню
                 </button>
             </header>
-            <main
-                id="main"
-                className={styles.main}
-                tabIndex={-1}
-            >
+            <main id="main" className={styles.main} tabIndex={-1}>
                 {children}
             </main>
             <dialog
@@ -113,16 +97,10 @@ export function ServiceShell({ brand, context, navigation, renderLink, themeCont
                 onClose={() => setOpen(false)}
                 onMouseDown={(event) => event.target === event.currentTarget && setOpen(false)}
             >
-                <div
-                    ref={drawerRef}
-                    className={styles.drawer}
-                >
+                <div ref={drawerRef} className={styles.drawer}>
                     <header>
                         <strong id="service-menu-title">{context}</strong>
-                        <button
-                            type="button"
-                            onClick={closeDialog}
-                        >
+                        <button type="button" onClick={closeDialog}>
                             Закрыть
                         </button>
                     </header>

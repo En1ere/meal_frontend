@@ -99,7 +99,6 @@ void test('subscription uses one private owner without changing cache writes or 
     assert.equal(source.match(/consentToSubscriptionCombination\(api!/gu)?.length, 2);
     assert.match(source, /return result\.settings/u);
     assert.match(source, /onError: recover/u);
-    assert.match(source, /queryKey: aiBalanceKeys\.forAccount\(session\.data\?\.id\)/u);
     assert.match(source, /queryKey: familyKeys\.context\(session\.data\?\.id\)/u);
     assert.match(source, /queryKey: mealPlanKeys\.root/u);
 });

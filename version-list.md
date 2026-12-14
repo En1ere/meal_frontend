@@ -1,5 +1,7 @@
 # Meal frontend version-list
 
+0.0.53 - 12.14.2026 | 14:04 - Frontend AI-маршруты переведены на request-free заглушку, mock API закрыт 503; удалены активные AI/appeals реализации, историческая матрица и неиспользуемые assets, документация и agent maps сокращены, quality tooling усилен. Next.js обновлён до 16.5.1, npm audit очищен.
+
 0.0.52 - 11.20.2026 | 14:07 - Root 0.0.52/frontend 0.0.269: README указывает единый пошаговый документ запуска backend, базы, основного приложения и админки. Runtime, UI и публичные контракты не изменены.
 
 0.0.51 - 11.10.2026 | 14:45 - Root 0.0.51/frontend 0.0.268 синхронизированы с backend OpenAPI 0.0.73: generated client теперь проверяет 294 public/user/moderator операции, включая strict cost-0 `/api/v1/ai/v2/preview|run|operations/{id}` для списка покупок по плану. Экран и runtime-вызовы пока не переключались; model/provider поля в новый public contract не добавлены.

@@ -11,7 +11,9 @@ export function generateStaticParams() {
         .map((document) => ({ slug: document.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<'/legal/[slug]'>): Promise<Metadata> {
+type LegalPageProps = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: LegalPageProps): Promise<Metadata> {
     const { slug } = await params;
     const document = findDraftLegalDocument(slug);
     if (!document) return {};
@@ -21,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<'/legal/[slug]'>): 
     };
 }
 
-export default async function Page({ params }: PageProps<'/legal/[slug]'>) {
+export default async function Page({ params }: LegalPageProps) {
     const { slug } = await params;
     const document = findDraftLegalDocument(slug);
     if (!document) notFound();

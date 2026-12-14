@@ -2,6 +2,7 @@
     min-height: 100dvh;
     background: var(--mp-color-page);
 }
+
 .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
@@ -14,6 +15,7 @@
     background: var(--mp-color-surface);
     transition: width 0.2s ease;
 }
+
 .brand {
     display: flex;
     min-height: var(--mp-topbar-height);
@@ -21,16 +23,19 @@
     padding: 0 var(--mp-space-6);
     border-block-end: 1px solid var(--mp-color-border);
 }
+
 .sidebarNav {
     display: grid;
     gap: var(--mp-space-5);
     padding: var(--mp-space-6) var(--mp-space-3);
 }
+
 .navGroup {
     display: grid;
     gap: var(--mp-space-1);
     margin: 0;
 }
+
 .groupLabel {
     margin: 0 0 var(--mp-space-2);
     padding: 0 var(--mp-space-3);
@@ -40,6 +45,7 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
+
 .navItem {
     display: flex;
     min-width: 0;
@@ -55,25 +61,30 @@
     text-decoration: none;
     cursor: pointer;
 }
+
 .navItem:hover {
     background: var(--mp-color-soft);
 }
+
 .navItem.active {
     border-inline-start-color: var(--mp-color-primary);
     background: var(--mp-color-soft);
     color: var(--mp-color-primary);
     font-weight: 700;
 }
+
 .icon {
     width: 1.5rem;
     min-width: 1.5rem;
     height: 1.5rem;
 }
+
 .itemLabel {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
 .badge {
     margin-inline-start: auto;
     padding: 0.18rem 0.48rem;
@@ -83,6 +94,7 @@
     font-size: 0.72rem;
     font-weight: 700;
 }
+
 .collapseButton {
     display: flex;
     min-height: 3rem;
@@ -97,16 +109,19 @@
     font: inherit;
     cursor: pointer;
 }
+
 .sidebarFooter {
     padding: var(--mp-space-4) var(--mp-space-6) var(--mp-space-6);
     color: var(--mp-color-text-muted);
     font-size: 0.8rem;
 }
+
 .workspace {
     min-height: 100dvh;
     margin-inline-start: var(--mp-sidebar-width);
     transition: margin-inline-start 0.2s ease;
 }
+
 .topbar {
     position: sticky;
     inset-block-start: 0;
@@ -122,50 +137,61 @@
     background: color-mix(in srgb, var(--mp-color-surface) 94%, transparent);
     backdrop-filter: blur(12px);
 }
+
 .mobileBrand {
     display: none;
 }
+
 .search {
     min-width: 0;
 }
+
 .utilities {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: var(--mp-space-3);
 }
+
 .content {
     width: min(100%, var(--mp-content-max));
     min-width: 0;
     margin-inline: auto;
     padding: var(--mp-space-8);
 }
+
 .collapsed .sidebar {
     width: 5rem;
 }
+
 .collapsed .workspace {
     margin-inline-start: 5rem;
 }
+
 .collapsed .brand {
     justify-content: center;
     overflow: hidden;
     padding-inline: 0.5rem;
 }
+
 .collapsed .brand > * {
     max-width: 2.5rem;
     overflow: hidden;
 }
+
 .collapsed .groupLabel,
 .collapsed .itemLabel,
 .collapsed .badge,
 .collapsed .sidebarFooter {
     display: none;
 }
+
 .collapsed .navItem,
 .collapsed .collapseButton {
     justify-content: center;
     padding-inline: 0.5rem;
 }
+
 .mobileDock,
 .scrim {
     display: none;
@@ -175,29 +201,36 @@
     .sidebar {
         display: none;
     }
+
     .workspace,
     .collapsed .workspace {
         margin-inline-start: 0;
     }
+
     .topbar {
         grid-template-columns: minmax(0, 1fr) auto;
         gap: var(--mp-space-3);
         padding: 0 var(--mp-space-4);
     }
+
     .mobileBrand {
         display: flex;
         min-width: 0;
         align-items: center;
     }
+
     .search {
         display: none;
     }
+
     .utilities {
         gap: var(--mp-space-2);
     }
+
     .content {
         padding: var(--mp-space-5) var(--mp-space-4) 6.5rem;
     }
+
     .mobileDock {
         position: fixed;
         inset: auto var(--mp-space-3) var(--mp-space-3);
@@ -211,6 +244,7 @@
         background: var(--mp-color-surface);
         box-shadow: var(--mp-shadow-raised);
     }
+
     .mobileDock .navItem {
         min-height: 3.6rem;
         flex-direction: column;
@@ -220,18 +254,22 @@
         border-radius: 1.15rem;
         font-size: 0.72rem;
     }
+
     .mobileDock .navItem.active {
         border-color: transparent;
         background: var(--mp-color-primary);
         color: var(--mp-color-on-primary);
     }
+
     .mobileDock .icon {
         width: 1.35rem;
         height: 1.35rem;
     }
+
     .mobileDock .itemLabel {
         max-width: 100%;
     }
+
     .scrim {
         position: fixed;
         inset: 0;
@@ -240,6 +278,7 @@
         align-items: flex-end;
         background: var(--mp-color-overlay);
     }
+
     .drawer {
         width: 100%;
         max-height: min(88dvh, 54rem);
@@ -248,6 +287,7 @@
         background: var(--mp-color-surface);
         box-shadow: var(--mp-shadow-raised);
     }
+
     .drawerHandle {
         width: 5rem;
         height: 0.35rem;
@@ -255,16 +295,19 @@
         border-radius: 999px;
         background: var(--mp-color-border);
     }
+
     .drawerHeader {
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding: var(--mp-space-3) var(--mp-space-6);
     }
+
     .drawerHeader h2 {
         margin: 0;
         font: 700 clamp(2rem, 8vw, 3rem)/1 var(--mp-font-serif);
     }
+
     .drawerHeader button {
         display: grid;
         width: 3rem;
@@ -275,9 +318,11 @@
         background: var(--mp-color-soft);
         color: var(--mp-color-text);
     }
+
     .drawerHeader svg {
         width: 1.4rem;
     }
+
     .drawerContent {
         display: grid;
         gap: var(--mp-space-5);
@@ -285,6 +330,7 @@
         overflow-y: auto;
         padding: var(--mp-space-3) var(--mp-space-5) 7rem;
     }
+
     .drawerGroup h3 {
         margin: 0 0 var(--mp-space-2);
         color: var(--mp-color-text-muted);
@@ -292,20 +338,24 @@
         letter-spacing: 0.08em;
         text-transform: uppercase;
     }
+
     .drawerItems {
         overflow: hidden;
         border: 1px solid var(--mp-color-border);
         border-radius: var(--mp-radius-lg);
     }
+
     .drawerItems .navItem {
         min-height: 3.5rem;
         border-radius: 0;
         border-block-end-color: var(--mp-color-border);
         padding-inline: var(--mp-space-4);
     }
+
     .drawerItems .navItem:last-child {
         border-block-end-color: transparent;
     }
+
     .drawerFooter {
         padding-block-end: var(--mp-space-4);
     }

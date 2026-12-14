@@ -37,7 +37,10 @@ export function Skeleton({
                     key={index}
                     className={styles.skeletonSurface}
                     aria-hidden="true"
-                    style={{ height, width: variant === 'lines' && index === count - 1 ? lastLineWidth : '100%' }}
+                    style={{
+                        height,
+                        width: variant === 'lines' && index === count - 1 ? lastLineWidth : '100%',
+                    }}
                 />
             ))}
         </span>

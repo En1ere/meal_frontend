@@ -13,14 +13,8 @@ export interface AuthShellProps {
 export function AuthShell({ brand, themeControl, art, artCaption, children, service = false }: AuthShellProps) {
     return (
         <main id="main" className={styles.layout} data-service={service ? 'true' : 'false'}>
-            <aside
-                className={styles.art}
-                aria-label={art.alt}
-            >
-                <img
-                    src={art.src}
-                    alt=""
-                />
+            <aside className={styles.art} aria-label={art.alt}>
+                <img src={art.src} alt="" />
                 {artCaption && <div className={styles.caption}>{artCaption}</div>}
             </aside>
             <section className={styles.panel}>

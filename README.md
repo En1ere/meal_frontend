@@ -2,7 +2,9 @@
 
 Пошаговый запуск backend, базы, основного приложения и админки описан в соседнем репозитории: `meal_backend/docs/LOCAL_DEVELOPMENT.md`.
 
-Текущие версии исходников: root `0.0.52`, frontend app `0.0.269`. Пользовательский source snapshot соответствует OpenAPI `0.0.73`; generated client разрешает и проверяет 294 public/user/moderator операции, включая отдельную cost-0 AI-v2 boundary для списка покупок по плану. UI и runtime-вызовы на неё пока не переключены. Развёрнутый backend `0.0.273` остаётся на schema v38; source backend `0.0.284` подготовлен к schema v40, но не считается развёрнутым без deployment evidence. Клиент использует canonical legacy AI `202` initial/continuation с owner polling и не повторяет неизвестный provider outcome. Target-bound media/CDR groundwork развёрнут, но пользовательская публикация и model AI routes остаются fail-closed до своих gates. Docker Compose, immutable digest deploy-helper и rollback подтверждены на VPS; технические HTTPS origins остаются активными до появления DNS для `meal.royalexander.online` и `admin.meal.royalexander.online`.
+Актуальные версии определяются корневым и `front/package.json`; их согласованность проверяется штатными quality gates. Пользовательский OpenAPI snapshot и generated client хранятся в `front/contracts` и не требуют исходников соседнего backend.
+
+AI-функциональность временно отключена: все `/ai/**` показывают request-free заглушку, development mock API отвечает `503`, а generated wire-контракты сохранены для контролируемого включения.
 
 Самостоятельный клиент Meal Planner: `front/` (Next.js, порт 3000) и локальная `design-system/`. Админка вынесена в независимый `meal_admin` (Vite, порт 3002), сервер и SQL находятся в `meal_backend` (API, порт 3001). Каждый репозиторий устанавливается отдельно, без исходников соседей и без исходного `test-roject`.
 
@@ -53,9 +55,9 @@ npm run build
 npm run test:e2e:front
 ```
 
-E2E использует Chromium по умолчанию; установить браузер можно командой `npx playwright install chromium`. `QA_OUTPUT_DIR` должен указывать отдельную папку внутри `D:\Agents\EP Frontend projects\projects\tempFiles`. Актуальная подробная ручная приёмка сохранена в `FRONTEND_TESTING.md`; `TESTs.md` содержит историческую расширенную матрицу и требует выбора соответствующего нового репозитория для старых команд монорепозитория.
+E2E использует Chromium по умолчанию; установить браузер можно командой `npx playwright install chromium`. `QA_OUTPUT_DIR` должен указывать отдельную папку внутри `D:\Agents\EP Frontend projects\projects\tempFiles`. Актуальная подробная ручная приёмка сохранена в `FRONTEND_TESTING.md`.
 
-Результаты текущих проверок и исторического разделения записаны в начале `TESTs.md`. Тесты админки находятся в `meal_admin`; они не входят в клиентские команды этого репозитория. Полная бизнес-приёмка и весь E2E-набор проверяются отдельно.
+Тесты админки находятся в `meal_admin`; они не входят в клиентские команды этого репозитория. Полная бизнес-приёмка и весь E2E-набор проверяются отдельно.
 
 Контрактная сверка с явно выбранным backend-артефактом: `node front/scripts/check-backend-contract.mjs ../meal_backend/contracts/openapi.json`. Генерация валидаторов: `npm --workspace front run contracts:generate`. Проверка принимает путь к артефакту явно; соседний checkout не нужен для обычной установки, проверки типов и сборки.
 

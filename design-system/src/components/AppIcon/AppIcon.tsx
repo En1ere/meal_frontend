@@ -41,13 +41,7 @@ const paths: Record<AppIconName, ReactNode> = {
     ),
     plan: (
         <>
-            <rect
-                x="4"
-                y="5"
-                width="16"
-                height="15"
-                rx="2"
-            />
+            <rect x="4" y="5" width="16" height="15" rx="2" />
             <path d="M8 3v4M16 3v4M4 10h16" />
         </>
     ),
@@ -59,16 +53,8 @@ const paths: Record<AppIconName, ReactNode> = {
     ),
     family: (
         <>
-            <circle
-                cx="8"
-                cy="8"
-                r="3"
-            />
-            <circle
-                cx="17"
-                cy="9"
-                r="2.5"
-            />
+            <circle cx="8" cy="8" r="3" />
+            <circle cx="17" cy="9" r="2.5" />
             <path d="M2.5 20c.5-4 2.5-6 5.5-6s5 2 5.5 6M13 15c3.5-1 6.5 1 7.5 5" />
         </>
     ),
@@ -80,31 +66,19 @@ const paths: Record<AppIconName, ReactNode> = {
     ),
     profile: (
         <>
-            <circle
-                cx="12"
-                cy="8"
-                r="4"
-            />
+            <circle cx="12" cy="8" r="4" />
             <path d="M4 21c.6-5 3.2-7 8-7s7.4 2 8 7" />
         </>
     ),
     settings: (
         <>
-            <circle
-                cx="12"
-                cy="12"
-                r="3"
-            />
+            <circle cx="12" cy="12" r="3" />
             <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" />
         </>
     ),
     search: (
         <>
-            <circle
-                cx="10.5"
-                cy="10.5"
-                r="6.5"
-            />
+            <circle cx="10.5" cy="10.5" r="6.5" />
             <path d="m16 16 5 5" />
         </>
     ),
@@ -116,21 +90,9 @@ const paths: Record<AppIconName, ReactNode> = {
     ),
     more: (
         <>
-            <circle
-                cx="5"
-                cy="12"
-                r="1.5"
-            />
-            <circle
-                cx="12"
-                cy="12"
-                r="1.5"
-            />
-            <circle
-                cx="19"
-                cy="12"
-                r="1.5"
-            />
+            <circle cx="5" cy="12" r="1.5" />
+            <circle cx="12" cy="12" r="1.5" />
+            <circle cx="19" cy="12" r="1.5" />
         </>
     ),
     ai: (
@@ -159,11 +121,7 @@ const paths: Record<AppIconName, ReactNode> = {
     ),
     support: (
         <>
-            <circle
-                cx="12"
-                cy="12"
-                r="9"
-            />
+            <circle cx="12" cy="12" r="9" />
             <path d="M9.8 9a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.2.9-1.2 1.8M12 17h.01" />
         </>
     ),

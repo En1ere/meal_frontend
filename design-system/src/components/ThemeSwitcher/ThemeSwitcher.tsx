@@ -28,7 +28,12 @@ export function ThemeSwitcher({
     return (
         <label className={`${styles.root} ${compact ? styles.compact : ''} ${className}`.trim()}>
             <span className={styles.label}>{label}</span>
-            <select className={styles.select} value={value} onChange={handleChange} aria-label={compact ? label : undefined}>
+            <select
+                className={styles.select}
+                value={value}
+                onChange={handleChange}
+                aria-label={compact ? label : undefined}
+            >
                 {themeNames.map((theme) => (
                     <option key={theme} value={theme}>
                         {labels[theme]}

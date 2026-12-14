@@ -152,13 +152,11 @@
 
 ## 18. AI
 
-1. `/ai`: каталог всех задач и capability по тарифу; malformed capability response закрывает действие и предлагает retry.
-2. Обычный prompt работает без special-category consent; персональный контекст требует актуальное юридическое согласие.
-3. Два бесплатных уточнения не списывают баланс; следующее списывает один десятиминутный интервал. Параллельные вкладки не списывают дважды.
-4. Отзыв согласия между preview и run не списывает средства и сохраняет draft.
-5. Archive conflict требует refresh; чужая conversation недоступна.
-6. Appeal после 503 сохраняет объяснение и отправляется только по явному retry; appeal detail приватен.
-7. Ошибка/невалидный ответ внешнего провайдера fail-closed и не расходует квоту.
+1. Проверить `/ai`, `/ai/<id>`, `/ai/history`, `/ai/balance`, `/ai/appeals` и `/ai/appeals/<id>`: везде отображается единая заглушка о временном отключении.
+2. На каждом маршруте проверить desktop/mobile, светлую/тёмную тему, keyboard focus и отсутствие horizontal overflow.
+3. В Network не должно быть запросов к `/api/v1/ai` и `/api/v1/ai/**`.
+4. В mock-режиме аутентифицированный прямой запрос к AI endpoint возвращает `503 AI_TEMPORARILY_DISABLED`; анонимный сохраняет auth boundary.
+5. Тарифные, семейные и consent-экраны не должны имитировать успешный AI-запуск или выдачу результата.
 
 ## 19. Дневник, питание, финансы и exports (Pro)
 
@@ -202,7 +200,7 @@
 1. Frontend: автор создаёт продукт/рецепт и отправляет на модерацию. До решения заявка приватна и имеет pending status.
 2. Admin: модератор назначает заявку, сравнивает данные, approve/reject/request changes.
 3. Frontend: после обновления решение и комментарий видны автору; approved сущность появляется публично, rejected не появляется.
-4. Frontend: пользователь создаёт support ticket/report/AI appeal. Admin обрабатывает; клиент показывает статус/ответ без внутренних полей.
+4. Frontend: пользователь создаёт support ticket/report. Admin обрабатывает; клиент показывает статус/ответ без внутренних полей.
 5. Admin ограничивает аккаунт/скрывает рецепт. Уже открытая клиентская вкладка после следующего запроса теряет write-доступ; чтение остаётся только там, где разрешено контрактом.
 6. Проверяйте `requestId`, audit trail и отсутствие двойного эффекта при retry на обеих сторонах.
 
@@ -242,23 +240,3 @@
 ## 28. Критерий завершения
 
 Приёмка считается успешной, когда все применимые кейсы PASS на mock и обязательные интеграционные кейсы PASS с real backend; нет console errors, неожиданных 4xx/5xx, дублей, утечки памяти или чужих данных, линейного роста DOM/listeners, необъяснённых расхождений контрактов, недоступных контролов, случайных цветов и горизонтального overflow. Все BLOCKED должны иметь владельца, причину и условие разблокировки.
-
-## 29. Финальный reliability checkpoint 03.11.2026
-
-1. Выполнить `npm run check`, `npm run test:performance:budget` и dependency audit. Ожидается: design-system 7/7, OpenAPI 0.0.65 / 288 операций, architecture/type/lint/style/format PASS, frontend unit 181/181, ops 6/6, build и audit 0.
-2. На desktop/mobile проверить registration legal checkboxes, required validation, stale/503 legal manifest recovery, double-submit и atomic mail failure. Labels и сами checkbox должны быть кликабельны мышью, touch и клавиатурой.
-3. Проверить public/auth/notifications: Web Push control доступен, если `push=true`, даже когда email delivery недоступна; email control disabled отдельно. Permission запрашивается только после явного «Подключить».
-4. Переключить `coffee-light`, `coffee-dark`, `nature-light`, `nature-dark` на публичной и authenticated странице. Перед действием controlled select должен синхронизироваться с inline-applied `html[data-theme]`; после reload совпадают select, DOM attribute и localStorage.
-5. Проверить legal pages: текущая согласованная заглушка — `[Тут будут данные]`. Старый `[УКАЗАТЬ]` не является актуальным acceptance evidence.
-6. Выполнить cross-app recipe flow: draft → submit → admin approve → public readback; затем новая revision pending/rejected не заменяет активную publication. Повторить hide/unpublish, 409/412, transient 503 и unknown outcome с тем же idempotency key.
-7. На production после container restart и immutable rollback/roll-forward открыть `/recipes`, login и основные authenticated routes. Ожидается 200/корректный auth redirect, отсутствие console/page errors и сохранение текущего digest после roll-forward.
-8. Bounded public load учитывает общий backend limiter 200 requests/min/IP: после исчерпания ожидается 429, а после окна — восстановление 200 без роста RSS/PID. Не отключать limiter ради теста.
-9. Physical screen reader/device, production RUM/APM, real payment/SMTP/AI/scanner и custom-domain DNS остаются отдельными внешними gates.
-
-## 30. Актуальный release gate 07.11.2026
-
-1. Выполнить `npm run check` и `npm run test:performance:budget`. Ожидается: design-system 7/7, пользовательский OpenAPI snapshot 0.0.70 / 291 разрешённая операция, architecture/query-key/transport/design-route/type/lint/style/format PASS, frontend unit 345/345, ops 6/6, production build и browser budget PASS.
-2. Для каждой доступной по текущему тарифу AI-задачи проверить initial `202`, queued/running polling, terminal readback и continuation. Stable idempotency key сохраняется до принятия операции; `unknown/reconciliation_hold` не вызывает автоматический retry или новую оплату.
-3. Убедиться, что Free/Plus/Pro видят только задачи своих доменных возможностей. Наличие AI-баланса не повышает тариф; `seasonal_analysis` и `document_analysis` остаются недоступны до появления достоверных source contracts.
-4. Повторить AI-сценарии без personal context и с разрешёнными inventory/preferences/nutrition sources. Отзыв обязательного consent до dispatch завершает операцию без provider call; prompt, context и provider identity не появляются в URL, telemetry или UI ошибок.
-5. Реальный provider success/eval остаётся BLOCKED до production OpenAI key и положительного месячного бюджета. Mock-успех не считается доказательством внешней доставки; payment/SMTP/scanner, custom-domain DNS и physical assistive-device проверки также остаются отдельными внешними gates.
